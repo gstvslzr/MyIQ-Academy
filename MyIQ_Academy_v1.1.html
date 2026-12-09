@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyIQ Academy v1.1</title>
+<link rel="icon" id="fav" href="">
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--panel2:#eef2f8;--line:#d5dce8;--ink:#14213d;--mute:#5b6a83;--blue:#1f5fd6;--navy:#0f2a5e;--good:#178a4b;--bad:#c0392b;--warn:#b7791f;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 var(--sans)}
+a{color:var(--blue)}
+h1,h2,h3{line-height:1.25;margin:0 0 8px}h1{font-size:24px}h2{font-size:19px}h3{font-size:16px}
+p{margin:6px 0 10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px}
+button:hover:not(:disabled){border-color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.opt:disabled{opacity:1;cursor:default}
+button.pri kbd{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.45)}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+button.pri:hover:not(:disabled){background:#1a50b5}
+button.sm{padding:5px 10px;font-size:13.5px}
+button.danger{color:var(--bad)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8fb0ef;outline-offset:2px}
+select,input[type=text]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+kbd{font:12.5px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--panel2)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--panel2);font-weight:600}
+code{font:13.5px var(--mono);background:var(--panel2);padding:1px 5px;border-radius:4px}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.topin{max-width:1240px;margin:0 auto;padding:10px 18px 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.bt{font-weight:700;font-size:19px;letter-spacing:.2px}.bt small{font-weight:500;opacity:.75;font-size:13px;margin-left:4px}
+.by{font-size:12.5px;opacity:.8}
+.sp{flex:1}
+header .sm{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+header .sm:hover{border-color:#fff}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;width:100%;margin-top:8px}
+nav.tabs button{background:transparent;color:#cfdaf3;border:none;border-radius:8px 8px 0 0;padding:9px 16px;white-space:nowrap}
+nav.tabs button.on{background:var(--bg);color:var(--ink);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px}
+.muted{color:var(--mute)}.small{font-size:13.5px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}.bar>i{display:block;height:100%;background:var(--blue)}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--mute)}
+.pill.v{background:#e8f0ff;color:#1f4fae;border-color:#c5d6f8}.pill.nv{background:#fff3e2;color:#8a5a12;border-color:#f1d6ab}
+.note{background:#fff8e6;border:1px solid #f0d9a4;border-radius:10px;padding:10px 14px;font-size:14px}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stat{font-size:28px;font-weight:700;color:var(--navy)}
+/* lessons */
+.lwrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.lwrap{grid-template-columns:minmax(0,1fr)}}
+.lnav{position:sticky;top:124px}
+.lnav button{display:flex;width:100%;text-align:left;margin-bottom:6px;gap:8px;align-items:center}
+.lnav button.on{border-color:var(--blue);background:#eaf1ff}
+.lnav .ck{width:18px;flex:none;color:var(--good);font-weight:700}
+.lesson h2{margin-top:18px}.lesson ul{padding-left:20px}
+.check{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel2)}
+.check .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+/* practice / test */
+.pwrap{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.pwrap{grid-template-columns:minmax(0,1fr)}.plist button{display:inline-block;width:auto;margin:0 4px 5px 0}.plist h3{margin:8px 0 4px}.lnav{position:static}}
+.plist h3{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--mute);margin:12px 0 6px}
+.plist button{display:block;width:100%;text-align:left;margin-bottom:5px;font-size:14px}
+.plist button.on{border-color:var(--blue);background:#eaf1ff}
+.stage{min-height:420px}
+.stem{font-size:18px;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.wide{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+@media(max-width:700px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:48px}
+.opt .k{font:12px var(--mono);color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:0 5px;flex:none}
+.opt.right{border-color:var(--good);background:#e8f6ee}.opt.wrong{border-color:var(--bad);background:#fbeaea}
+.opts.wide .opt{flex-direction:column;justify-content:center}
+.fb{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
+.timer{height:6px;background:var(--panel2);border-radius:4px;overflow:hidden;margin-bottom:12px}.timer>i{display:block;height:100%;background:var(--blue);transition:width .1s linear}
+.timer.low>i{background:var(--bad)}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+svg.cell{width:84px;height:84px;display:block}
+.mtx{display:grid;grid-template-columns:repeat(3,92px);gap:6px;margin:4px 0 14px}
+.mtx>div{border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;height:92px}
+.mtx .q{font-size:34px;color:var(--blue);font-weight:700;background:#eaf1ff}
+.scales{display:flex;flex-direction:column;gap:10px;margin:6px 0 16px}
+.scale{display:flex;align-items:flex-end;gap:10px}
+.pan{min-width:120px;min-height:44px;display:flex;gap:4px;align-items:center;justify-content:center;flex-wrap:wrap;border-bottom:4px solid var(--navy);padding:4px 8px}
+.fulc{font-weight:700;color:var(--navy);padding-bottom:6px}
+.pan.q{color:var(--blue);font-size:26px;font-weight:700}
+.blk{display:inline-grid;gap:0;border:2px solid var(--navy)}
+.blk svg{display:block}
+.pair{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}
+.pair .lab{font-size:12.5px;color:var(--mute);text-align:center;margin-top:4px}
+.big{font-size:64px;font-weight:700;text-align:center;letter-spacing:4px;color:var(--navy);min-height:110px;display:flex;align-items:center;justify-content:center;font-family:var(--mono)}
+.spgrid{display:grid;grid-template-columns:repeat(3,78px);gap:10px;justify-content:center;margin:14px auto}
+.spgrid button{height:78px;border-radius:10px;background:#dfe7f5;border:2px solid #b9c7e2}
+.spgrid button.lit{background:var(--blue);border-color:var(--navy)}
+.spgrid button.hit{background:#8fb0ef}
+svg.gl line{stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
+.ssrow{display:flex;align-items:center;gap:14px;justify-content:center;margin:24px 0;flex-wrap:wrap}
+.ssrow .tg,.ssrow .sr{display:flex;gap:6px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.ssrow .tg{border-color:var(--blue);background:#eef3ff}
+.keystrip{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:6px 0 18px}
+.keystrip div{border:1px solid var(--line);border-radius:6px;background:#fff;text-align:center;padding:4px 6px;min-width:48px}
+.keystrip b{display:block;border-top:1px solid var(--line);font-family:var(--mono)}
+.pad{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:14px}.pad button{width:48px;font-family:var(--mono);font-size:18px}
+.cdbig{display:flex;justify-content:center;margin:20px 0;color:var(--navy)}
+.prog{display:flex;gap:4px;margin:8px 0}.prog i{flex:1;height:6px;border-radius:3px;background:var(--panel2);border:1px solid var(--line)}.prog i.d{background:var(--good);border-color:var(--good)}.prog i.c{background:var(--blue);border-color:var(--blue)}
+/* results */
+.rbar{display:grid;grid-template-columns:220px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:6px 0}
+.rbar .bar{height:16px}
+.flag{font-size:12px;padding:1px 7px;border-radius:10px;margin-left:6px}
+.flag.s{background:#e8f6ee;color:var(--good)}.flag.w{background:#fbeaea;color:var(--bad)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,20,45,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.modal .card{max-width:780px;width:100%;max-height:88vh;overflow:auto;margin:0}
+.modal h3{margin:16px 0 6px}.modal ul{padding-left:20px;margin:6px 0}
+.hide{display:none!important}
+@media print{header.top,.noprint{display:none!important}body{background:#fff}.card{border:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#1f5fd6"/><path d="M15 33V15h4l5 8 5-8h4v18h-4V22l-5 8-5-8v11z" fill="#fff"/><circle cx="38" cy="10" r="4" fill="#ffd166"/></svg>
+    <div><div class="bt">MyIQ Academy <small>v1.1</small></div><div class="by">By Gustavo Salazar</div></div>
+  </div>
+  <span class="sp"></span>
+  <button class="sm" id="helpBtn" aria-haspopup="dialog">Help</button>
+  <button class="sm" id="aboutBtn" aria-haspopup="dialog">About</button>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button data-v="dash" class="on">Dashboard</button>
+    <button data-v="lessons">Lessons</button>
+    <button data-v="practice">Practice</button>
+    <button data-v="test">Assessment</button>
+    <button data-v="results">Results</button>
+  </nav>
+</div></header>
+
+<main>
+  <section id="v-dash"></section>
+  <section id="v-lessons" class="hide"></section>
+  <section id="v-practice" class="hide"></section>
+  <section id="v-test" class="hide"></section>
+  <section id="v-results" class="hide"></section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="card" id="modalBody"></div></div>
+
+<script>
+'use strict';
+/* ================= core ================= */
+const VERSION='1.1';
+const KEY='myiq_academy_v1';
+const TS=(()=>{const m=/[?&]ts=([\d.]+)/.exec(location.search);return m?Math.max(0.01,parseFloat(m[1])):1})(); // time scale (testing only)
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sample=(arr,n)=>shuffle(arr).slice(0,n);
+const pct=(r,m)=>m?Math.round(r/m*1000)/10:0;
+function defaults(){return{student:'',model:'wais',form:'full',tmult:1,lessons:{},history:[],prac:{}}}
+function load(){try{return Object.assign(defaults(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return defaults()}}
+let P=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+{const f=$('#fav');f.href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect x="1" y="1" width="46" height="46" rx="11" fill="#1f5fd6"/><path d="M15 33V15h4l5 8 5-8h4v18h-4V22l-5 8-5-8v11z" fill="#fff"/><circle cx="38" cy="10" r="4" fill="#ffd166"/></svg>')}
+
+/* ================= glyphs (font-independent symbols) ================= */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const GP=[];for(let y=0;y<3;y++)for(let x=0;x<3;x++)GP.push([x,y]);
+const SEGS=[];for(let i=0;i<9;i++)for(let j=i+1;j<9;j++){const dx=Math.abs(GP[i][0]-GP[j][0]),dy=Math.abs(GP[i][1]-GP[j][1]);if(dx<=1&&dy<=1)SEGS.push([i,j])}
+const GLYPHS=(()=>{const r=mulberry32(20261203),out=[];let g=0;while(out.length<40&&g++<50000){const s=new Set();while(s.size<4)s.add(Math.floor(r()*SEGS.length));const k=[...s].sort((a,b)=>a-b);if(out.every(o=>o.filter(x=>!k.includes(x)).length>=2))out.push(k)}return out})();
+function glyph(i,size=34){const p=v=>6+v*11;return `<svg class="gl" width="${size}" height="${size}" viewBox="0 0 34 34" aria-hidden="true">${GLYPHS[i].map(k=>{const[a,b]=SEGS[k];return `<line x1="${p(GP[a][0])}" y1="${p(GP[a][1])}" x2="${p(GP[b][0])}" y2="${p(GP[b][1])}"/>`}).join('')}</svg>`}
+
+/* ================= item helpers ================= */
+function mc(stem,correct,wrong,explain,o={}){
+  let opts=[{h:correct,c:true},...wrong.map(h=>({h,c:false}))];
+  if(!o.keep)opts=shuffle(opts);
+  return{stem,options:opts.map(x=>x.h),answer:opts.findIndex(x=>x.c),explain,wide:!!o.wide};
+}
+function numOpts(ans,cands){const s=[];for(const c of shuffle(cands)){if(c!==ans&&c>0&&!s.includes(c))s.push(c);if(s.length===3)break}let d=1;while(s.length<3){for(const c of[ans+d,ans-d])if(c>0&&c!==ans&&!s.includes(c)&&s.length<3)s.push(c);d++}return s}
+
+/* ================= verbal banks (original items, easy -> hard) ================= */
+const BANK={
+sim:[
+['Apple — Banana','Both are fruits',['Both are red','Both grow underground','Both have pits']],
+['Shirt — Socks','Both are articles of clothing',['Both are worn on the feet','Both have buttons','Both are made of leather']],
+['Dog — Lion','Both are mammals',['Both are pets','Both live in Africa','Both have manes']],
+['Piano — Drum','Both are musical instruments',['Both have keys','Both have strings','Both are played with a bow']],
+['North — West','Both are compass directions',['Both are cold','Both are countries','Both point up']],
+['Hammer — Screwdriver','Both are hand tools',['Both drive nails','Both are sharp','Both are electric']],
+['Boat — Airplane','Both are means of transportation',['Both float on water','Both have wings','Both run on rails']],
+['Eye — Ear','Both are sense organs',['Both detect sound','Both are muscles','Both are on the forehead']],
+['Anger — Joy','Both are emotions',['Both are pleasant','Both are illnesses','Both are opposites of fear']],
+['Inch — Liter','Both are units of measurement',['Both measure length','Both measure volume','Both are metric units']],
+['Steam — Ice','Both are forms of water',['Both are hot','Both are gases','Both are solids']],
+['Fly — Tree','Both are living things',['Both can fly','Both have leaves','Both are insects']],
+['Poem — Statue','Both are works of art',['Both are written','Both are carved','Both rhyme']],
+['Democracy — Monarchy','Both are systems of government',['Both are ruled by a king','Both hold elections','Both are religions']],
+['Seed — Egg','Both contain the beginning of a new organism',['Both are eaten at breakfast','Both have shells','Both are laid by birds']],
+['Telescope — Microscope','Both magnify things too hard to see with the naked eye',['Both are used to look at stars','Both are used to look at cells','Both are used only by doctors']],
+['Law — Custom','Both are rules that guide behavior in a society',['Both are written down','Both are enforced by police','Both are religious']],
+['Hibernation — Migration','Both are ways animals cope with seasonal change',['Both involve long-distance travel','Both involve deep sleep','Both occur only in birds']],
+['Vaccine — Seatbelt','Both protect against harm before it happens',['Both are medicines','Both are found in cars','Both are prescribed by doctors']],
+['Praise — Punishment','Both are consequences used to shape behavior',['Both are pleasant','Both are illegal','Both are forms of payment']],
+['Gravity — Magnetism','Both are forces that act at a distance',['Both affect only metals','Both were discovered by Newton','Both are kinds of light']]
+],
+voc:[
+['begin','to start',['to finish','to borrow','to describe']],
+['enormous','very large',['very old','very loud','very thin']],
+['fragile','easily broken',['very heavy','brightly colored','quickly made']],
+['reluctant','unwilling or hesitant',['eager','forgetful','angry']],
+['abundant','plentiful',['rare','missing','heavy']],
+['candid','frank and honest',['sweet','secretive','careful']],
+['obsolete','no longer in use',['brand new','extremely large','highly valuable']],
+['meticulous','extremely careful about detail',['careless','very fast','quiet']],
+['benevolent','kind and well-meaning',['hostile','wealthy','lazy']],
+['ambiguous','open to more than one interpretation',['completely clear','highly ambitious','very large']],
+['pragmatic','practical and realistic',['idealistic','talkative','bureaucratic']],
+['ephemeral','lasting a very short time',['eternal','pale in color','imaginary']],
+['ubiquitous','found everywhere',['unique','invisible','unknown']],
+['laconic','using very few words',['lazy','sad','talkative']],
+['obfuscate','to make unclear or confusing',['to clarify','to delay','to destroy']],
+['sycophant','a person who flatters to gain favor',['a fortune-teller','a skeptic','a hermit']],
+['recalcitrant','stubbornly uncooperative',['easily persuaded','recently returned','forgetful']],
+['perspicacious','having keen insight',['sweating heavily','stubborn','talkative']],
+['pusillanimous','lacking courage; timid',['generous','very small','arrogant']],
+['obstreperous','noisy and hard to control',['stubbornly silent','overly cautious','very old']],
+['abstemious','sparing in eating and drinking',['absent-minded','very greedy','abstract']],
+['inchoate','just begun and not fully formed',['incoherent from anger','complete and polished','caught in a trap']],
+['apocryphal','of doubtful authenticity',['related to the end of the world','prophetic and certain','extremely ancient']],
+['sesquipedalian','given to using long words',['having many feet','occurring every 150 years','walking slowly']],
+['defenestrate','to throw out of a window',['to remove defenses','to decorate a window','to fence in']]
+],
+inf:[
+['How many days are in a leap year?','366',['365','364','360']],
+['How many sides does a hexagon have?','6',['5','7','8']],
+['Which planet is closest to the Sun?','Mercury',['Venus','Mars','Earth']],
+['What is the largest ocean on Earth?','Pacific',['Atlantic','Indian','Arctic']],
+['Who wrote <i>Romeo and Juliet</i>?','William Shakespeare',['Charles Dickens','Mark Twain','Jane Austen']],
+['At sea level, water boils at how many degrees Celsius?','100',['90','212','50']],
+['Which gas do plants take in for photosynthesis?','Carbon dioxide',['Oxygen','Nitrogen','Helium']],
+['What is the largest planet in our solar system?','Jupiter',['Saturn','Neptune','Earth']],
+['In what year did World War II end?','1945',['1944','1918','1950']],
+['What is the chemical symbol for gold?','Au',['Ag','Go','Gd']],
+['What is the capital of Australia?','Canberra',['Sydney','Melbourne','Perth']],
+['In what year was the U.S. Declaration of Independence signed?','1776',['1789','1492','1812']],
+['What is the hardest naturally occurring substance?','Diamond',['Granite','Iron','Quartz']],
+['Who developed the theory of general relativity?','Albert Einstein',['Isaac Newton','Niels Bohr','Galileo Galilei']],
+['What is the longest bone in the human body?','Femur',['Tibia','Humerus','Clavicle']],
+['Who painted the ceiling of the Sistine Chapel?','Michelangelo',['Leonardo da Vinci','Raphael','Rembrandt']],
+['What is the smallest prime number?','2',['1','3','0']],
+['Which element has atomic number 1?','Hydrogen',['Helium','Oxygen','Carbon']],
+['Which document begins with the words "We the People"?','The U.S. Constitution',['The Declaration of Independence','The Magna Carta','The Federalist Papers']],
+['Which civilization built Machu Picchu?','The Inca',['The Aztec','The Maya','The Olmec']],
+['Who wrote <i>On the Origin of Species</i>?','Charles Darwin',['Gregor Mendel','Louis Pasteur','Carl Linnaeus']],
+['Which organelle produces most of a cell\'s ATP?','Mitochondria',['Nucleus','Ribosome','Golgi apparatus']],
+['What does DNA stand for?','Deoxyribonucleic acid',['Dinitrogen acid','Deoxyribose nitrate','Dual nucleic acid']],
+['The theorem a² + b² = c² is named after which mathematician?','Pythagoras',['Euclid','Archimedes','Newton']],
+['Approximately how fast does light travel in a vacuum?','About 300,000 km per second',['About 300 km per second','About 30,000 km per second','About 3,000,000 km per second']]
+],
+ana:[
+['Hot','Cold','Up','Down',['High','Sky','Warm'],'opposites'],
+['Bird','Nest','Bee','Hive',['Honey','Flower','Sting'],'animal → its home'],
+['Glove','Hand','Sock','Foot',['Shoe','Leg','Wool'],'covering → the body part it covers'],
+['Puppy','Dog','Kitten','Cat',['Mouse','Pet','Fur'],'young → adult'],
+['Hungry','Eat','Tired','Sleep',['Bed','Yawn','Work'],'need → the action that satisfies it'],
+['Cup','Coffee','Bowl','Soup',['Spoon','Plate','Kitchen'],'container → what it typically holds'],
+['Fish','School','Wolf','Pack',['Den','Forest','Howl'],'animal → its group'],
+['Doctor','Hospital','Teacher','School',['Student','Book','Lesson'],'worker → workplace'],
+['Pen','Write','Knife','Cut',['Fork','Sharp','Kitchen'],'tool → its function'],
+['Thermometer','Temperature','Scale','Weight',['Kitchen','Fish','Height'],'instrument → what it measures'],
+['Author','Book','Composer','Symphony',['Piano','Orchestra','Conductor'],'creator → creation'],
+['Painter','Brush','Surgeon','Scalpel',['Hospital','Patient','Operation'],'professional → main tool'],
+['Carnivore','Meat','Herbivore','Plants',['Animals','Insects','Teeth'],'type of eater → what it eats'],
+['Seed','Tree','Caterpillar','Butterfly',['Leaf','Cocoon','Worm'],'early form → mature form'],
+['Drought','Rain','Famine','Food',['Hunger','Drought','Poverty'],'condition → the thing it lacks'],
+['Optimist','Hopeful','Skeptic','Doubtful',['Cheerful','Angry','Certain'],'type of person → typical attitude'],
+['Ounce','Pound','Centimeter','Meter',['Inch','Kilogram','Millimeter'],'smaller unit → larger unit of the same kind'],
+['Archipelago','Island','Constellation','Star',['Planet','Galaxy','Sky'],'group → member'],
+['Prologue','Novel','Overture','Opera',['Finale','Conductor','Song'],'introduction → the work it opens'],
+['Erratic','Predictable','Transparent','Opaque',['Clear','Glass','Visible'],'antonyms']
+]};
+function bankItem(sub,i){
+  const b=BANK[sub][i];
+  if(sub==='sim')return mc(`In what way are <b>${b[0].replace(' — ','</b> and <b>')}</b> most alike? <span class="muted small">(best answer)</span>`,b[1],b[2],`Best answer: <b>${b[1]}</b>. The strongest answers name the essential category both share, not a surface feature that only one of them has.`);
+  if(sub==='voc')return mc(`What does <b>${b[0]}</b> mean?`,b[1],b[2],`<b>${b[0]}</b> means <i>${b[1]}</i>.`);
+  if(sub==='inf')return mc(b[0],b[1],b[2],`Answer: <b>${b[1]}</b>.`);
+  if(sub==='ana')return mc(`<b>${b[0]}</b> is to <b>${b[1]}</b> as <b>${b[2]}</b> is to ___`,b[3],b[4],`Relationship: <i>${b[5]}</i>. ${b[0]} → ${b[1]}, so ${b[2]} → <b>${b[3]}</b>.`);
+}
+
+/* ================= generator: matrix reasoning ================= */
+const FILLS=['#ffffff','#9db4e0','#0f2a5e'];
+function shapeEl(t,cx,cy,r,f){const st=`fill="${FILLS[f]}" stroke="#0f2a5e" stroke-width="2.5"`;
+  if(t===0)return `<circle cx="${cx}" cy="${cy}" r="${r}" ${st}/>`;
+  if(t===1)return `<rect x="${cx-r*.88}" y="${cy-r*.88}" width="${r*1.76}" height="${r*1.76}" ${st}/>`;
+  if(t===2)return `<polygon points="${cx},${cy-r} ${cx+r*.95},${cy+r*.8} ${cx-r*.95},${cy+r*.8}" ${st}/>`;
+  return `<polygon points="${cx},${cy-r} ${cx+r},${cy} ${cx},${cy+r} ${cx-r},${cy}" ${st}/>`}
+function cellSVG(a){const pos={1:[[45,45]],2:[[26,45],[64,45]],3:[[45,25],[25,63],[65,63]]}[a.count],r={1:22,2:15,3:13}[a.count];
+  return `<svg viewBox="0 0 90 90" class="cell" aria-hidden="true">${pos.map(p=>shapeEl(a.shape,p[0],p[1],r,a.fill)).join('')}</svg>`}
+function genMatrix(level){
+  const nVar=level<.34?1:level<.67?2:3, attrs=['shape','count','fill'], vary=sample(attrs,nVar), set=sample([0,1,2,3],3), R={};
+  attrs.forEach(a=>{
+    if(!vary.includes(a)){R[a]={t:'const',v:rnd(0,2)};return}
+    const t=pick(level<.34?['prog','row']:['prog','row','dist']);
+    R[a]=t==='prog'?{t,d:pick([1,-1])}:t==='row'?{t,perm:shuffle([0,1,2])}:{t,k:rnd(0,2),s:pick([1,2])};
+  });
+  const val=(a,r,c)=>{const x=R[a];return x.t==='const'?x.v:x.t==='prog'?(x.d>0?c:2-c):x.t==='row'?x.perm[r]:(x.k+c+x.s*r)%3};
+  const cell=(r,c)=>({shape:set[val('shape',r,c)],count:val('count',r,c)+1,fill:val('fill',r,c)});
+  const ans=cell(2,2),key=a=>a.shape+'|'+a.count+'|'+a.fill;
+  const diff1=[],diff2=[];
+  for(const s of set)for(let n=1;n<=3;n++)for(let f=0;f<3;f++){const c={shape:s,count:n,fill:f},d=(s!==ans.shape)+(n!==ans.count)+(f!==ans.fill);if(d===1)diff1.push(c);else if(d===2)diff2.push(c)}
+  const wrong=[...sample(diff1,3),...sample(diff2,1)];
+  const lab={shape:'Shape',count:'Number of figures',fill:'Shading'};
+  const rule=a=>{const x=R[a];return x.t==='const'?`${lab[a]} is the same in every cell.`:x.t==='prog'?`${lab[a]} changes one step at a time across each row, the same way in every row.`:x.t==='row'?`${lab[a]} stays the same within a row but differs from row to row.`:`Each row (and each column) contains all three ${lab[a].toLowerCase()} values exactly once.`};
+  const grid=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)grid.push(r===2&&c===2?'<div class="q">?</div>':`<div>${cellSVG(cell(r,c))}</div>`);
+  const it=mc(`Which figure completes the pattern?<div class="mtx">${grid.join('')}</div>`,cellSVG(ans),wrong.map(cellSVG),`<ul>${attrs.map(a=>`<li>${rule(a)}</li>`).join('')}</ul>Only one option satisfies all three rules at once.`,{wide:true});
+  it._check=()=>new Set([ans,...wrong].map(key)).size===5;
+  return it;
+}
+
+/* ================= generator: figure weights ================= */
+const WICON={sq:'<svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" fill="#8a96ab" stroke="#14213d" stroke-width="1.5"/></svg>',
+ ci:'<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#1f5fd6" stroke="#14213d" stroke-width="1.5"/></svg>',
+ tr:'<svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 22,21 2,21" fill="#e08a1e" stroke="#14213d" stroke-width="1.5"/></svg>',
+ dm:'<svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,1 23,12 12,23 1,12" fill="#2a9d5c" stroke="#14213d" stroke-width="1.5"/></svg>'};
+const WN={sq:'square',ci:'circle',tr:'triangle',dm:'diamond'};
+const icons=list=>list.map(k=>WICON[k]).join('');
+const rep=(k,n)=>Array(n).fill(k);
+function genWeights(level){
+  const a=rnd(2,4);let scales,target,w={sq:1,ci:a},why=[`1 circle = ${a} squares (scale 1).`];
+  if(level<.34){const n=rnd(2,3);scales=[[['ci'],rep('sq',a)]];target=rep('ci',n)}
+  else if(level<.67){const m=rnd(1,3);w.tr=a+m;scales=[[['ci'],rep('sq',a)],[['tr'],['ci',...rep('sq',m)]]];why.push(`1 triangle = 1 circle + ${m} square${m>1?'s':''} = ${a}+${m} = ${w.tr} squares (scale 2).`);target=pick([['tr','ci'],['tr','tr'],['tr','sq']])}
+  else{let m;do{m=rnd(1,2*a-2)}while(m===a);w.tr=2*a-m;w.dm=w.tr+a-1;
+    scales=[[['ci'],rep('sq',a)],[['tr',...rep('sq',m)],['ci','ci']],[['dm','sq'],['tr','ci']]];
+    why.push(`Triangle + ${m} square${m>1?'s':''} = 2 circles = ${2*a} squares, so 1 triangle = ${2*a}−${m} = ${w.tr} squares (scale 2).`);
+    why.push(`Diamond + 1 square = triangle + circle = ${w.tr}+${a} = ${w.tr+a}, so 1 diamond = ${w.dm} squares (scale 3).`);
+    target=pick([['dm','tr'],['dm','ci'],['dm','dm'],['dm','sq']])}
+  const ans=target.reduce((s,k)=>s+w[k],0);
+  why.push(`Target: ${target.map(k=>WN[k]).join(' + ')} = ${target.map(k=>w[k]).join(' + ')} = <b>${ans}</b> squares.`);
+  const html=`Each scale is balanced. How many <b>squares</b> balance the last scale?<div class="scales">${scales.map(s=>`<div class="scale"><div class="pan">${icons(s[0])}</div><div class="fulc">=</div><div class="pan">${icons(s[1])}</div></div>`).join('')}<div class="scale"><div class="pan">${icons(target)}</div><div class="fulc">=</div><div class="pan q">?</div></div></div>`;
+  const o=v=>`${v} × ${WICON.sq}`;
+  return mc(html,o(ans),numOpts(ans,[ans+1,ans-1,ans+2,ans-2,ans+a,ans-a]).map(o),why.join('<br>'));
+}
+
+/* ================= generator: number series ================= */
+function genSeries(level){
+  let s=[],ex;const t=level<.34?pick(['ar','geo']):level<.67?pick(['inc','alt','ar2']):pick(['sq','fib','mix']);
+  if(t==='ar'){const a=rnd(1,20),d=rnd(2,9)*pick([1,1,-1]);const st=d<0?a+7*-d:a;for(let i=0;i<7;i++)s.push(st+i*d);ex=`Add ${d} each time.`}
+  if(t==='geo'){const a=rnd(1,4),r=pick([2,3]);for(let i=0;i<7;i++)s.push(a*r**i);ex=`Multiply by ${r} each time.`}
+  if(t==='inc'){let x=rnd(1,10),d=rnd(1,4),k=rnd(1,3);for(let i=0;i<7;i++){s.push(x);x+=d;d+=k}ex=`The gaps grow by ${k} each time.`}
+  if(t==='alt'){const a=rnd(1,9),b=rnd(20,40),da=rnd(2,5),db=-rnd(1,4);for(let i=0;i<7;i++)s.push(i%2===0?a+(i/2)*da:b+((i-1)/2)*db);ex=`Two interleaved series: odd positions add ${da}; even positions add ${db}.`}
+  if(t==='ar2'){let x=rnd(1,6);const m=2,c=pick([1,-1,2]);for(let i=0;i<7;i++){s.push(x);x=x*m+c}ex=`Each term = previous × 2 ${c>0?'+':'−'} ${Math.abs(c)}.`}
+  if(t==='sq'){const c=rnd(-3,5),o=rnd(1,3);for(let i=0;i<7;i++)s.push((i+o)**2+c);ex=`Terms are n² ${c>=0?'+':'−'} ${Math.abs(c)} for n = ${o}, ${o+1}, ${o+2}, …`}
+  if(t==='fib'){let a=rnd(1,4),b=rnd(2,6);for(let i=0;i<7;i++){s.push(a);[a,b]=[b,a+b]}ex='Each term is the sum of the two before it.'}
+  if(t==='mix'){let x=rnd(2,6);const k=rnd(1,4);for(let i=0;i<7;i++){s.push(x);x=i%2===0?x*2:x-k}ex=`Alternating rule: × 2, then − ${k}.`}
+  const ans=s.pop(),d=Math.abs(s[5]-s[4])||1;
+  const pool=[ans+1,ans-1,ans+2,ans-2,ans+d,ans-d,s[5]+(s[5]-s[4]),ans*2].filter(v=>Number.isInteger(v));
+  const w=[];for(const c of shuffle(pool)){if(c!==ans&&!w.includes(c))w.push(c);if(w.length===3)break}let q=3;while(w.length<3){if(!w.includes(ans+q)&&ans+q!==ans)w.push(ans+q);q++}
+  return mc(`What number comes next?<div class="big" style="font-size:30px;letter-spacing:1px;min-height:70px">${s.join(', ')}, ?</div>`,String(ans),w.map(String),`${ex} Next term: <b>${ans}</b>.`);
+}
+
+/* ================= generator: arithmetic (mental) ================= */
+function genArith(level){
+  const T=level<.34?[0,1]:level<.67?[2,3,4]:[5,6];const t=pick(T);let q,a,ex,c;
+  if(t===0){const x=rnd(20,60),y=rnd(5,20),z=rnd(3,15);q=`A platoon has ${x} soldiers. ${y} more arrive and ${z} leave. How many are there now?`;a=x+y-z;ex=`${x} + ${y} − ${z} = ${a}.`;c=[x+y+z,x-y+z,a+1,a-1,a+10]}
+  if(t===1){const b=rnd(4,12),k=rnd(3,12),x=b*k;q=`A box holds ${b} items. How many boxes are needed to pack exactly ${x} items?`;a=k;ex=`${x} ÷ ${b} = ${a}.`;c=[a+1,a-1,a+2,b]}
+  if(t===2){const p=rnd(1,10)*20,d=pick([10,20,25,50]);q=`A jacket costs $${p}. It is marked down ${d}%. What is the sale price in dollars?`;a=p*(100-d)/100;ex=`${d}% of $${p} = $${p*d/100}; $${p} − $${p*d/100} = $${a}.`;c=[p*d/100,a+p/10,a-p/10,p-d]}
+  if(t===3){let s,m;do{s=pick([30,40,45,48,54,60,72,90]);m=pick([10,20,30,40,50])}while((s*m)%60);q=`A vehicle travels at ${s} miles per hour. How many miles does it cover in ${m} minutes?`;a=s*m/60;ex=`${m} min = ${m}/60 h; ${s} × ${m}/60 = ${a} miles.`;c=[a*2,a+5,a-5,s,Math.round(a*1.5)]}
+  if(t===4){const k=rnd(4,25);q=`Mike has 3 times as many rounds as Ana. Together they have ${4*k}. How many rounds does Mike have?`;a=3*k;ex=`Ana = x, Mike = 3x, 4x = ${4*k} → x = ${k}, Mike = ${a}.`;c=[k,4*k-k*2,a+3,a-3,2*k]}
+  if(t===5){const n=pick([2,4,6]),k=rnd(1,5),h=n*k;q=`3 workers finish a job in ${h} hours. At the same rate, how many hours would ${n} workers take?`;a=3*h/n;ex=`Total work = 3 × ${h} = ${3*h} worker-hours; ${3*h} ÷ ${n} = ${a} hours.`;c=[h*n/3,h+n,a+1,a+2,h]}
+  if(t===6){const p=pick([20,25,40,75]),N=rnd(2,15)*20,b=N*p/100;q=`${p}% of a number is ${b}. What is the number?`;a=N;ex=`Number = ${b} ÷ ${p/100} = ${a}.`;c=[b*p/100,a+20,a-20,b+p,Math.round(b*100/(100-p))]}
+  const w=numOpts(a,c.filter(v=>Number.isInteger(v)));
+  return mc(q,String(a),w.map(String),ex);
+}
+
+/* ================= generator: figure rotation ================= */
+function normC(cs){const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1]));return cs.map(c=>[c[0]-mx,c[1]-my]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])}
+const ckey=cs=>normC(cs).map(c=>c.join(',')).join(';');
+const rot90=cs=>normC(cs.map(([x,y])=>[-y,x]));
+const mirror=cs=>normC(cs.map(([x,y])=>[-x,y]));
+function polyo(n){const s=[[0,0]],has=(x,y)=>s.some(c=>c[0]===x&&c[1]===y);while(s.length<n){const b=pick(s),d=pick([[1,0],[-1,0],[0,1],[0,-1]]),x=b[0]+d[0],y=b[1]+d[1];if(!has(x,y))s.push([x,y])}return normC(s)}
+function polySVG(cs,col){const u=16,w=Math.max(...cs.map(c=>c[0]))+1,h=Math.max(...cs.map(c=>c[1]))+1,S=Math.max(w,h)*u,ox=(S-w*u)/2,oy=(S-h*u)/2;
+  return `<svg width="96" height="96" viewBox="-4 -4 ${S+8} ${S+8}" aria-hidden="true">${cs.map(c=>`<rect x="${ox+c[0]*u}" y="${oy+c[1]*u}" width="${u}" height="${u}" fill="${col}" stroke="#0f2a5e" stroke-width="1.5"/>`).join('')}</svg>`}
+function genRotation(level){
+  const n=level<.34?5:level<.67?6:7;let cs,rots,mrots;
+  for(let g=0;g<500;g++){cs=polyo(n);rots=[cs];for(let i=0;i<3;i++)rots.push(rot90(rots[i]));const rk=new Set(rots.map(ckey));
+    const m=mirror(cs);mrots=[m];for(let i=0;i<3;i++)mrots.push(rot90(mrots[i]));const mk=[...new Set(mrots.map(ckey))];
+    if(!mk.some(k=>rk.has(k))&&mk.length>=3&&rots.slice(1).some(r=>ckey(r)!==ckey(cs)))break}
+  const k=pick([1,2,3].filter(i=>ckey(rots[i])!==ckey(cs))),seen=new Set(),wrong=[];
+  for(const m of shuffle(mrots)){const kk=ckey(m);if(!seen.has(kk)){seen.add(kk);wrong.push(m)}if(wrong.length===3)break}
+  return mc(`Which option is the shape on the left <b>rotated</b> (turned, not flipped)?<div class="pair"><div>${polySVG(cs,'#1f5fd6')}<div class="lab">Target</div></div></div>`,polySVG(rots[k],'#9db4e0'),wrong.map(m=>polySVG(m,'#9db4e0')),`The correct option is the target turned ${k*90}° clockwise. The other three are mirror images (flipped), which no amount of turning can produce.`,{wide:true});
+}
+
+/* ================= generator: block assembly ================= */
+const rotTile=t=>t<2?t:2+((t-1)%4);
+function tileSVG(t,s=34){const P={2:`0,0 ${s},0 0,${s}`,3:`0,0 ${s},0 ${s},${s}`,4:`${s},0 ${s},${s} 0,${s}`,5:`0,0 ${s},${s} 0,${s}`};
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true"><rect width="${s}" height="${s}" fill="${t===1?'#c0392b':'#fff'}" stroke="#c9d2e3" stroke-width="1"/>${t>=2?`<polygon points="${P[t]}" fill="#c0392b"/>`:''}</svg>`}
+function rotGrid(g){const n=g.length;return g.map((row,r)=>row.map((_,c)=>rotTile(g[n-1-c][r])))}
+function gridSVG(g,blank){const n=g.length;return `<div class="blk" style="grid-template-columns:repeat(${n},34px)">${g.flatMap((row,r)=>row.map((t,c)=>blank&&blank[0]===r&&blank[1]===c?`<svg width="34" height="34"><rect width="34" height="34" fill="#eaf1ff" stroke="#1f5fd6" stroke-width="2" stroke-dasharray="4 3"/><text x="17" y="23" text-anchor="middle" font-size="17" font-weight="700" fill="#1f5fd6">?</text></svg>`:tileSVG(t))).join('')}</div>`}
+function genBlocks(level){
+  const n=level<.34?2:level<.67?3:4;
+  for(let g=0;g<500;g++){
+    const G=Array.from({length:n},()=>Array.from({length:n},()=>pick([0,1,2,3,4,5,2,3,4,5])));
+    if(new Set(G.flat()).size<3)continue;
+    const k=rnd(1,3);let R=G;for(let i=0;i<k;i++)R=rotGrid(R);
+    const br=rnd(0,n-1),bc=rnd(0,n-1),ans=R[br][bc];
+    const cands=new Set();let X=G;for(let i=0;i<4;i++){if(X.every((row,r)=>row.every((t,c)=>(r===br&&c===bc)||t===R[r][c])))cands.add(X[br][bc]);X=rotGrid(X)}
+    if(cands.size!==1)continue;
+    const it=mc(`The right-hand copy is the left pattern <b>rotated</b>. Which block fills the gap?<div class="pair"><div>${gridSVG(G)}<div class="lab">Pattern</div></div><div style="font-size:26px;color:var(--mute)">⟳</div><div>${gridSVG(R,[br,bc])}<div class="lab">Rotated copy</div></div></div>`,tileSVG(ans,46),[0,1,2,3,4,5].filter(t=>t!==ans).map(t=>tileSVG(t,46)),`The copy is the pattern turned ${k*90}° clockwise. Each block turns with it, so the gap needs the block shown in green.`,{wide:true});
+    return it}
+  return genBlocks(Math.max(0,level-.34));
+}
+
+/* ================= generator: directions (verbal spatial) ================= */
+const HEAD=['North','East','South','West'];
+function genDirections(level){
+  const n=2+Math.round(level*4);let h=rnd(0,3);const start=h,steps=[],trace=[];
+  const M=level<.5?[['turn right',1],['turn left',-1],['turn around',2]]:[['turn right',1],['turn left',-1],['turn around',2],['make three quarter-turns clockwise',3],['make a quarter-turn counter-clockwise',-1]];
+  for(let i=0;i<n;i++){const m=pick(M);h=((h+m[1])%4+4)%4;steps.push(m[0]);trace.push(`${m[0]} → ${HEAD[h]}`)}
+  const it=mc(`You are facing <b>${HEAD[start]}</b>. You ${steps.join(', then ')}. Which way are you facing now?`,HEAD[h],HEAD.filter((_,i)=>i!==h),`Start ${HEAD[start]}: ${trace.join('; ')}.`);
+  return it;
+}
+
+/* ================= subtest catalogue ================= */
+const SUBS={
+ sim:{name:'Similarities',kind:'mc',bank:'sim',tl:40,v:true,how:'Pick the answer that names the most important way two words are alike.'},
+ voc:{name:'Vocabulary',kind:'mc',bank:'voc',tl:30,v:true,how:'Pick the meaning closest to the word.'},
+ inf:{name:'Information',kind:'mc',bank:'inf',tl:30,v:true,how:'Answer general-knowledge questions.'},
+ ana:{name:'Verbal Analogies',kind:'mc',bank:'ana',tl:35,v:true,how:'Complete A is to B as C is to ___.'},
+ mat:{name:'Matrix Reasoning',kind:'mc',gen:genMatrix,tl:60,v:false,how:'Find the figure that completes the 3 × 3 pattern. Check shape, count and shading separately.'},
+ fw:{name:'Figure Weights',kind:'mc',gen:genWeights,tl:45,v:false,how:'Use the balanced scales to work out how many squares balance the last scale.'},
+ ser:{name:'Number Series',kind:'mc',gen:genSeries,tl:40,v:false,how:'Find the rule and pick the next number.'},
+ ari:{name:'Arithmetic',kind:'mc',gen:genArith,tl:30,v:true,how:'Solve word problems in your head. No paper or calculator.'},
+ rot:{name:'Figure Rotation',kind:'mc',gen:genRotation,tl:30,v:false,how:'Pick the shape that is the target turned, not flipped.'},
+ blk:{name:'Block Assembly',kind:'mc',gen:genBlocks,tl:45,v:false,how:'The copy is the pattern rotated. Pick the block that fills the gap.'},
+ dir:{name:'Directions',kind:'mc',gen:genDirections,tl:30,v:true,how:'Follow the turns in your head and say which way you end up facing.'},
+ ds:{name:'Digit Span',kind:'span',v:true,how:'Digits appear one at a time. Type them back: forward, backward, then in ascending order.'},
+ lns:{name:'Letter–Number Sequencing',kind:'span',v:true,how:'Letters and digits appear one at a time. Type the digits in ascending order, then the letters in alphabetical order.'},
+ sps:{name:'Spatial Span',kind:'span',v:false,how:'Squares light up one at a time. Click them in the same order.'},
+ ss:{name:'Symbol Search',kind:'speed',v:false,how:'Does either symbol on the left appear in the row on the right? Answer Yes (Y / →) or No (N / ←) as fast and accurately as you can. Score = correct − errors.'},
+ cd:{name:'Coding',kind:'speed',v:false,how:'Use the key to type the digit that goes with each symbol (keys 1–9). Score = correct answers.'}
+};
+const MODELS={
+ wais:{name:'WAIS-5–style battery',short:'WAIS-5 style',groups:[
+  {k:'VCI',n:'Verbal Comprehension',subs:['sim','voc']},
+  {k:'VSI',n:'Visual Spatial',subs:['blk','rot']},
+  {k:'FRI',n:'Fluid Reasoning',subs:['mat','fw']},
+  {k:'WMI',n:'Working Memory',subs:['ds','lns']},
+  {k:'PSI',n:'Processing Speed',subs:['ss','cd']}]},
+ sb5:{name:'SB5-style battery',short:'SB5 style',groups:[
+  {k:'FR',n:'Fluid Reasoning',subs:['mat','ana']},
+  {k:'KN',n:'Knowledge',subs:['voc','inf']},
+  {k:'QR',n:'Quantitative Reasoning',subs:['fw','ari']},
+  {k:'VS',n:'Visual-Spatial Processing',subs:['rot','dir']},
+  {k:'WM',n:'Working Memory',subs:['sps','ds']}]}
+};
+const batterySubs=m=>MODELS[m].groups.flatMap(g=>g.subs);
+const TMULT={1:'Standard limits',1.5:'Extended (1.5×)',2:'Extended (2×)',0:'Untimed'};
+const limit=k=>P.tmult?Math.round(SUBS[k].tl*P.tmult):0;
+const FORM={full:{mc:14,gen:12,label:'Full form'},short:{mc:8,gen:6,label:'Short form'}};
+const SPANCFG={
+ ds:f=>[{m:'fwd',lab:'Forward',start:3,max:f==='full'?9:7},{m:'bwd',lab:'Backward',start:2,max:f==='full'?8:6},{m:'seq',lab:'Ascending order',start:2,max:f==='full'?8:6}],
+ lns:f=>[{m:'lns',lab:'Digits ↑ then letters A→Z',start:2,max:f==='full'?8:6}],
+ sps:f=>[{m:'sps',lab:'Same order',start:2,max:f==='full'?9:7}]};
+const SPEED={ss:{secs:120,ceil:60},cd:{secs:120,ceil:90}};
+
+/* ================= run control ================= */
+let RUN=null,TIMERS=[];
+function later(fn,ms){const t=setTimeout(fn,ms*TS);TIMERS.push(t);return t}
+function every(fn,ms){const t=setInterval(fn,ms);TIMERS.push(t);return t}
+function stopRun(){TIMERS.forEach(t=>{clearTimeout(t);clearInterval(t)});TIMERS=[];RUN=null}
+document.addEventListener('keydown',e=>{if($('#modal').classList.contains('on')){if(e.key==='Escape')closeModal();return}if(RUN&&RUN.key&&!(e.target.tagName==='INPUT'&&!RUN.inputKeys))RUN.key(e)});
+
+/* ---- MC runner ---- */
+function runMC(el,sub,o,done){
+  // o: {mode:'test'|'practice', items:[item...]} for test; {mode:'practice', next:()=>item, timed} for practice
+  const S=SUBS[sub];let i=0,correct=0,streak=0,answered=false,res=[],gen=0;
+  const total=o.items?o.items.length:Infinity;
+  const me={key:null};RUN=me;
+  function show(){
+    if(RUN!==me)return;
+    const it=o.items?o.items[i]:o.next();answered=false;const my=++gen;
+    const tl=(o.mode==='test'||o.timed)?limit(sub):0;
+    el.innerHTML=`<div class="hdr"><div><b>${S.name}</b> <span class="muted small">${o.mode==='test'?`Item ${i+1} of ${total}`:`Practice · ${res.length} answered · ${correct} correct`}</span></div>${o.mode==='practice'?'<button class="sm" id="pEnd">End practice</button>':''}</div>
+      ${tl?`<div class="row small muted" style="justify-content:flex-end;margin-bottom:2px">Time left: <b id="tmS">${tl}s</b></div><div class="timer" id="tm"><i style="width:100%"></i></div>`:''}
+      <div class="stem">${it.stem}</div>
+      <div class="opts ${it.wide?'wide':''}">${it.options.map((h,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span>${h}</button>`).join('')}</div><div id="fbx"></div>`;
+    el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+    const pe=el.querySelector('#pEnd');if(pe)pe.onclick=()=>finish();
+    if(tl){const t0=Date.now(),bar=el.querySelector('#tm');const iv=every(()=>{if(answered||RUN!==me||my!==gen){clearInterval(iv);return}const left=1-(Date.now()-t0)/(tl*1000*TS);bar.firstChild.style.width=Math.max(0,left*100)+'%';bar.classList.toggle('low',left<.25);const ts=el.querySelector('#tmS');if(ts)ts.textContent=Math.max(0,Math.ceil(left*tl))+'s';if(left<=0){clearInterval(iv);answer(-1)}},100)}
+    me.key=e=>{const n=parseInt(e.key,10);if(!answered&&n>=1&&n<=it.options.length){e.preventDefault();answer(n-1)}else if(answered&&e.key==='Enter'&&o.mode==='practice'){e.preventDefault();show()}};
+    me.cur=it;
+  }
+  function answer(k){
+    if(answered||RUN!==me)return;answered=true;const it=me.cur,ok=k===it.answer;
+    res.push(ok);if(ok){correct++;streak=0}else streak++;
+    if(o.mode==='test'){i++;if(i>=total||streak>=3){finish();return}show();return}
+    el.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===it.answer)b.classList.add('right');else if(j===k)b.classList.add('wrong')});
+    const pr=P.prac[sub]||(P.prac[sub]={n:0,c:0});pr.n++;if(ok)pr.c++;save();
+    {const hs=el.querySelector('.hdr .muted');if(hs)hs.textContent=`Practice · ${res.length} answered · ${correct} correct`}
+    el.querySelector('#fbx').innerHTML=`<div class="fb"><b class="${ok?'ok':'no'}">${ok?'Correct.':k<0?'Time is up.':'Not quite.'}</b> ${it.explain}<div class="row" style="margin-top:10px"><button class="pri" id="nx">Next item <kbd>Enter</kbd></button></div></div>`;
+    el.querySelector('#nx').onclick=show;el.querySelector('#nx').focus();
+  }
+  function finish(){if(RUN!==me)return;stopRun();done({raw:correct,max:o.items?total:res.length,answered:res.length,discontinued:o.items&&res.length<total})}
+  show();
+}
+
+/* ---- span runner ---- */
+const LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
+function spanSeq(m,len){
+  if(m==='sps')return sample([0,1,2,3,4,5,6,7,8],len);
+  if(m==='lns'){let s;do{s=sample([...'123456789'.split(''),...LETTERS.slice(0,12)],len)}while(len>=2&&(!s.some(x=>/\d/.test(x))||!s.some(x=>/[A-Z]/.test(x))));return s}
+  return sample('123456789'.split(''),len);
+}
+function spanAnswer(m,seq){
+  if(m==='fwd'||m==='sps')return seq.slice();
+  if(m==='bwd')return seq.slice().reverse();
+  if(m==='seq')return seq.slice().sort();
+  return [...seq.filter(x=>/\d/.test(x)).sort(),...seq.filter(x=>/[A-Z]/.test(x)).sort()];
+}
+const SPANHOW={fwd:'Type the digits in the same order.',bwd:'Type the digits in reverse order.',seq:'Type the digits from smallest to largest.',lns:'Type the digits from smallest to largest, then the letters in alphabetical order.',sps:'Click the squares in the same order they lit up.'};
+function runSpan(el,sub,o,done){
+  const me={key:null,inputKeys:true};RUN=me;
+  const parts=o.mode==='test'?SPANCFG[sub](o.form):[o.part];
+  let pi=0,len=parts[0].start,trial=0,fails=0,raw=0,max=parts.reduce((s,p)=>s+2*(p.max-p.start+1),0),pres=0,pc=0,longest={};
+  function intro(){
+    const p=parts[pi];
+    el.innerHTML=`<div class="hdr"><div><b>${SUBS[sub].name}</b> <span class="muted small">${o.mode==='test'?`Part ${pi+1} of ${parts.length}: ${p.lab}`:`Practice · ${p.lab} · ${pres} trials · ${pc} correct`}</span></div>${o.mode==='practice'?'<button class="sm" id="pEnd">End practice</button>':''}</div>
+    <p>${SPANHOW[p.m]}</p><p class="muted small">Length: ${len} item${len>1?'s':''}. ${o.mode==='test'?'Two trials per length; the part stops when both trials at one length are missed.':'The length goes up after a correct answer and down after a miss.'}</p>
+    <div class="row"><button class="pri" id="go">Show sequence <kbd>Enter</kbd></button></div>`;
+    el.querySelector('#go').onclick=present;el.querySelector('#go').focus();
+    const pe=el.querySelector('#pEnd');if(pe)pe.onclick=()=>{stopRun();done({raw:pc,max:pres})};
+    me.key=e=>{if(e.key==='Enter'){e.preventDefault();present()}};
+  }
+  function present(){
+    if(RUN!==me)return;me.key=null;const p=parts[pi],seq=spanSeq(p.m,len);
+    if(p.m==='sps'){
+      el.innerHTML=`<p class="muted" style="text-align:center">Watch…</p><div class="spgrid">${Array.from({length:9},(_,k)=>`<button data-k="${k}" disabled aria-label="square ${k+1}"></button>`).join('')}</div>`;
+      const bs=el.querySelectorAll('.spgrid button');
+      seq.forEach((k,j)=>{later(()=>bs[k].classList.add('lit'),400+j*1000);later(()=>bs[k].classList.remove('lit'),400+j*1000+750)});
+      later(()=>respondGrid(seq),400+seq.length*1000+100);
+    }else{
+      el.innerHTML=`<p class="muted" style="text-align:center">Watch…</p><div class="big" id="bd"></div>`;const bd=el.querySelector('#bd');
+      seq.forEach((x,j)=>{later(()=>bd.textContent=x,400+j*1000);later(()=>bd.textContent='',400+j*1000+800)});
+      later(()=>respondText(seq),400+seq.length*1000+100);
+    }
+  }
+  function respondText(seq){
+    if(RUN!==me)return;
+    el.innerHTML=`<p>${SPANHOW[parts[pi].m]}</p><div class="row"><input type="text" id="ans" autocomplete="off" spellcheck="false" style="font:24px var(--mono);letter-spacing:4px;width:min(420px,100%);text-transform:uppercase" aria-label="Your answer"><button class="pri" id="sub">Submit <kbd>Enter</kbd></button></div><p class="muted small">Spaces and commas are ignored.</p>`;
+    const inp=el.querySelector('#ans');inp.focus();
+    const go=()=>check(seq,inp.value.toUpperCase().replace(/[^0-9A-Z]/g,'').split(''));
+    el.querySelector('#sub').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();go()}};
+  }
+  function respondGrid(seq){
+    if(RUN!==me)return;const got=[];
+    el.innerHTML=`<p style="text-align:center">Click the squares in order (${seq.length}).</p><div class="spgrid">${Array.from({length:9},(_,k)=>`<button data-k="${k}" aria-label="square ${k+1}"></button>`).join('')}</div><div class="row" style="justify-content:center"><button class="sm" id="undo">Undo</button></div>`;
+    el.querySelectorAll('.spgrid button').forEach(b=>b.onclick=()=>{got.push(+b.dataset.k);b.classList.add('hit');if(got.length===seq.length)later(()=>check(seq,got),150)});
+    el.querySelector('#undo').onclick=()=>{const k=got.pop();if(k!==undefined&&!got.includes(k))el.querySelector(`.spgrid [data-k="${k}"]`).classList.remove('hit')};
+  }
+  function check(seq,got){
+    if(RUN!==me)return;const p=parts[pi],want=spanAnswer(p.m,seq),ok=want.length===got.length&&want.every((x,k)=>String(x)===String(got[k]));
+    if(o.mode==='practice'){
+      pres++;if(ok)pc++;const pr=P.prac[sub]||(P.prac[sub]={n:0,c:0});pr.n++;if(ok)pr.c++;if(ok)pr.best=Math.max(pr.best||0,len);save();
+      const show=v=>p.m==='sps'?v.map(k=>k+1).join(' → '):v.join(' ');
+      el.innerHTML=`<div class="fb"><b class="${ok?'ok':'no'}">${ok?'Correct.':'Not quite.'}</b> Shown: <code>${show(seq)}</code> · Correct answer: <code>${show(want)}</code>${p.m==='sps'?' (squares numbered 1–9, left to right, top to bottom)':''}</div><div class="row" style="margin-top:12px"><button class="pri" id="nx">Next <kbd>Enter</kbd></button></div>`;
+      len=ok?Math.min(p.max,len+1):Math.max(p.start,len-1);
+      el.querySelector('#nx').onclick=intro;el.querySelector('#nx').focus();me.key=e=>{if(e.key==='Enter'){e.preventDefault();intro()}};return;
+    }
+    if(ok){raw++;longest[p.m]=Math.max(longest[p.m]||0,len)}else fails++;
+    trial++;
+    if(trial===2){if(fails===2||len===p.max){pi++;if(pi>=parts.length){stopRun();done({raw,max,longest});return}len=parts[pi].start}else len++;trial=0;fails=0}
+    el.innerHTML=`<p class="muted">Trial recorded.</p>`;later(intro,500);
+  }
+  intro();
+}
+
+/* ---- speed runner ---- */
+function runSpeed(el,sub,o,done){
+  const me={key:null};RUN=me;
+  const secs=(o.mode==='test'?SPEED[sub].secs:45),ceil=Math.round(SPEED[sub].ceil*secs/SPEED[sub].secs);
+  let right=0,wrong=0,cur=null,t0=Date.now(),ended=false;
+  const codeKey=sample([...Array(20).keys()].map(i=>i+20),9); // glyph per digit 1..9
+  function item(){
+    if(sub==='ss'){const t=sample([...Array(20).keys()],2),pool=[...Array(20).keys()].filter(i=>!t.includes(i)),yes=Math.random()<.5;let r=sample(pool,5);if(yes)r[rnd(0,4)]=pick(t);return{t,r,yes}}
+    const d=rnd(1,9);return{d,g:codeKey[d-1]};
+  }
+  function render(){
+    if(ended)return;cur=item();
+    const top=`<div class="hdr"><div><b>${SUBS[sub].name}</b> <span class="muted small">${o.mode==='test'?'Timed':'Practice'} · ${secs}s</span></div><div class="small">Correct <b class="ok">${right}</b> · Errors <b class="no">${wrong}</b></div></div><div class="timer" id="tm"><i></i></div>`;
+    if(sub==='ss'){
+      el.innerHTML=top+`<div class="ssrow"><div class="tg">${cur.t.map(i=>glyph(i,40)).join('')}</div><div class="sr">${cur.r.map(i=>glyph(i,40)).join('')}</div></div><div class="row" style="justify-content:center"><button class="pri" id="y" style="min-width:120px">Yes <kbd>Y</kbd> <kbd>→</kbd></button><button id="n" style="min-width:120px">No <kbd>N</kbd> <kbd>←</kbd></button></div>`;
+      el.querySelector('#y').onclick=()=>resp(true);el.querySelector('#n').onclick=()=>resp(false);
+    }else{
+      el.innerHTML=top+`<div class="keystrip">${codeKey.map((g,i)=>`<div>${glyph(g,30)}<b>${i+1}</b></div>`).join('')}</div><div class="cdbig">${glyph(cur.g,92)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-d="${d}">${d}</button>`).join('')}</div>`;
+      el.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>resp(+b.dataset.d));
+    }
+    tick();
+  }
+  function resp(v){if(ended)return;const ok=sub==='ss'?v===cur.yes:v===cur.d;if(ok)right++;else wrong++;render()}
+  me.key=e=>{if(sub==='ss'){if(/^[yY]$|ArrowRight/.test(e.key)){e.preventDefault();resp(true)}else if(/^[nN]$|ArrowLeft/.test(e.key)){e.preventDefault();resp(false)}}else{const n=parseInt(e.key,10);if(n>=1&&n<=9){e.preventDefault();resp(n)}}};
+  function tick(){const bar=el.querySelector('#tm');if(!bar)return;const left=1-(Date.now()-t0)/(secs*1000*TS);bar.firstChild.style.width=Math.max(0,left*100)+'%';bar.classList.toggle('low',left<.2)}
+  every(()=>{if(ended)return;tick();if(Date.now()-t0>=secs*1000*TS)end()},100);
+  function end(){ended=true;const score=sub==='ss'?right-wrong:right;stopRun();
+    if(o.mode==='practice'){const pr=P.prac[sub]||(P.prac[sub]={n:0,c:0});pr.n+=right+wrong;pr.c+=right;pr.best=Math.max(pr.best||0,score);save();
+      el.innerHTML=`<div class="fb"><b>Time.</b> Correct ${right}, errors ${wrong}. ${sub==='ss'?`Net score = ${right} − ${wrong} = <b>${score}</b>.`:`Score = <b>${score}</b>.`} Practice ceiling for ${secs}s: ${ceil} → ${pct(Math.max(0,score),ceil)}%.</div><div class="row" style="margin-top:12px"><button class="pri" id="again">Run again</button></div>`;
+      el.querySelector('#again').onclick=()=>runSpeed(el,sub,o,done);return}
+    done({raw:Math.max(0,Math.min(score,ceil)),max:ceil,right,wrong,score})}
+  render();
+}
+
+/* ================= views ================= */
+let VIEW='dash';
+function go(v){if(RUN&&VIEW==='test'&&BAT&&v!=='test'){if(!confirm('An assessment is in progress. Leave and discard it?'))return;stopRun();BAT=null}
+  if(RUN&&VIEW==='practice'&&v!=='practice')stopRun();
+  VIEW=v;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));
+  ({dash:renderDash,lessons:renderLessons,practice:renderPractice,test:renderTest,results:renderResults})[v]();window.scrollTo(0,0)}
+$$('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+/* ---- dashboard ---- */
+function certReady(){return LESSONS.every(l=>P.lessons[l.id])&&P.history.some(h=>h.form==='full')}
+function renderDash(){
+  const done=LESSONS.filter(l=>P.lessons[l.id]).length,last=P.history[P.history.length-1];
+  const prac=Object.keys(SUBS).filter(k=>P.prac[k]);
+  $('#v-dash').innerHTML=`
+  <div class="card"><div class="row" style="justify-content:space-between"><div><h1>Welcome${P.student?', '+esc(P.student):''}</h1><p class="muted">Learn how WAIS-5 and SB5-style intelligence tests are built, practice every task type, then take a full practice battery.</p></div>
+  <div class="row"><button class="sm" id="nameBtn">${P.student?'Change name':'Set your name'}</button></div></div>
+  <div class="note">These are practice tasks I wrote, modeled on the <b>structure</b> of the WAIS-5 and the SB5. They are not the publishers' items and have no norm sample, so the app reports percent correct and a profile of your strengths. It cannot give a valid IQ score. See the lesson <i>Limits and honest interpretation</i>.</div></div>
+  <div class="grid3">
+   <div class="card"><h3>Course progress</h3><div class="stat">${done} / ${LESSONS.length}</div><div class="bar"><i style="width:${done/LESSONS.length*100}%"></i></div><p class="small muted">Lessons are complete when both checks are answered correctly.</p><button class="pri" onclick="go('lessons')">${done<LESSONS.length?'Continue lessons':'Review lessons'}</button></div>
+   <div class="card"><h3>Latest battery</h3>${last?`<div class="stat">${last.overall}%</div><p class="small muted">${MODELS[last.model].short} · ${FORM[last.form].label} · ${new Date(last.date).toLocaleString()}</p><button onclick="go('results')">View results</button>`:`<p class="muted">No battery taken yet.</p><button class="pri" onclick="go('test')">Start assessment</button>`}</div>
+   <div class="card"><h3>Battery model</h3><p class="small muted">Sets the battery, form and per-item time limits used by the Assessment.</p>
+    <div class="row"><select id="mdl" aria-label="Battery model">${Object.entries(MODELS).map(([k,m])=>`<option value="${k}" ${P.model===k?'selected':''}>${m.name}</option>`).join('')}</select>
+    <select id="frm" aria-label="Form">${Object.entries(FORM).map(([k,f])=>`<option value="${k}" ${P.form===k?'selected':''}>${f.label}</option>`).join('')}</select>
+    <select id="dTm" aria-label="Time limits">${[1,1.5,2,0].map(v=>`<option value="${v}" ${P.tmult===v?'selected':''}>${TMULT[v]}</option>`).join('')}</select></div></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><h3>Practice record</h3>${prac.length?`<table><tr><th>Subtest</th><th>Answered</th><th>Correct</th><th>Accuracy</th><th>Best</th></tr>${prac.map(k=>{const p=P.prac[k];return `<tr><td>${SUBS[k].name}</td><td>${p.n}</td><td>${p.c}</td><td>${pct(p.c,p.n)}%</td><td>${p.best!=null?p.best+(SUBS[k].kind==='span'?' long':' pts'):'—'}</td></tr>`}).join('')}</table>`:'<p class="muted">Nothing practiced yet.</p>'}<button onclick="go('practice')" style="margin-top:10px">Open practice</button></div>
+   <div class="card"><h3>Certificate of completion</h3><p class="small muted">Unlocks when all ${LESSONS.length} lessons are complete and at least one <b>Full form</b> battery is finished. It certifies the course was completed; it does not state a score.</p>
+    <p>${LESSONS.every(l=>P.lessons[l.id])?'<span class="ok">✔</span>':'<span class="no">✘</span>'} All lessons · ${P.history.some(h=>h.form==='full')?'<span class="ok">✔</span>':'<span class="no">✘</span>'} Full battery</p>
+    <button class="pri" id="certBtn" ${certReady()?'':'disabled'}>Open certificate</button>
+    <h3 style="margin-top:18px">Reset</h3><div class="row"><button class="sm danger" id="rL">↺ Reset lessons</button><button class="sm danger" id="rP">↺ Reset practice record</button><button class="sm danger" id="rH">↺ Delete battery history</button><button class="sm danger" id="rA">↺ Reset everything</button></div></div>
+  </div>`;
+  $('#nameBtn').onclick=()=>askName();
+  $('#mdl').onchange=e=>{P.model=e.target.value;save()};$('#frm').onchange=e=>{P.form=e.target.value;save()};$('#dTm').onchange=e=>{P.tmult=+e.target.value;save()};
+  $('#certBtn').onclick=openCert;
+  const R=(msg,f)=>()=>{if(confirm(msg)){f();save();renderDash()}};
+  $('#rL').onclick=R('Reset all lesson progress?',()=>P.lessons={});
+  $('#rP').onclick=R('Reset the practice record?',()=>P.prac={});
+  $('#rH').onclick=R('Delete all battery results?',()=>P.history=[]);
+  $('#rA').onclick=R('Reset everything, including your name?',()=>{P=defaults()});
+}
+function askName(after){
+  modal(`<h2>Your name</h2><p class="muted">Used on the certificate. It's stored only in this browser.</p><input type="text" id="nm" value="${esc(P.student)}" style="width:100%" maxlength="60" aria-label="Your name"><div class="row" style="margin-top:12px"><button class="pri" id="nmOk">Save</button><button id="nmX">Cancel</button></div>`);
+  $('#nm').focus();const ok=()=>{P.student=$('#nm').value.trim();save();closeModal();if(VIEW==='dash')renderDash();if(after)after()};
+  $('#nmOk').onclick=ok;$('#nm').onkeydown=e=>{if(e.key==='Enter')ok()};$('#nmX').onclick=closeModal;
+}
+
+/* ---- lessons ---- */
+const LESSONS=[
+{id:'l1',t:'1 · What an IQ test measures',h:`
+<p>Modern intelligence batteries estimate <b>general ability (g)</b> and several <b>broad abilities</b> beneath it. The SB5 explicitly assesses five factors based on the Cattell-Horn-Carroll (CHC) model of intellectual abilities <a href="https://sk.sagepub.com/ency/edvol/embed/the-sage-encyclopedia-of-intellectual-and-developmental-disorders/chpt/stanfordbinet-intelligence-scales" target="_blank" rel="noopener">[SAGE]</a>. Mapping the WAIS-5 domains onto CHC abilities (table below) is a common interpretive convention, not a claim made by the publisher.</p>
+<h2>The broad abilities you will practice</h2>
+<table><tr><th>CHC ability</th><th>What it is</th><th>WAIS-5 domain</th><th>SB5 factor</th></tr>
+<tr><td>Gf: fluid reasoning</td><td>Solving new problems with rules you infer on the spot</td><td>Fluid Reasoning</td><td>Fluid Reasoning</td></tr>
+<tr><td>Gc: crystallized knowledge</td><td>Vocabulary and facts acquired through experience and education</td><td>Verbal Comprehension</td><td>Knowledge</td></tr>
+<tr><td>Gq / quantitative reasoning</td><td>Reasoning with numbers and quantities</td><td>(Figure Weights / Arithmetic subtests)</td><td>Quantitative Reasoning</td></tr>
+<tr><td>Gv: visual processing</td><td>Perceiving, rotating and assembling visual patterns</td><td>Visual Spatial</td><td>Visual-Spatial Processing</td></tr>
+<tr><td>Gwm: working memory</td><td>Holding and manipulating information for a few seconds</td><td>Working Memory</td><td>Working Memory</td></tr>
+<tr><td>Gs: processing speed</td><td>Doing simple tasks quickly and accurately</td><td>Processing Speed</td><td>(no factor)</td></tr></table>
+<p>Fluid and crystallized ability are the two main pillars. Pearson describes the new WAIS-5 crystallized and fluid expanded indexes as broader measures of "the two cornerstones of intelligence" <a href="https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Cognition-&-Neuro/Wechsler-Adult-Intelligence-Scale-%7C-Fifth-Edition/p/P100071002" target="_blank" rel="noopener">[Pearson]</a>.</p>`,
+ c:[{q:'Which ability is about solving new problems without relying on learned facts?',o:['Fluid reasoning','Crystallized knowledge','Processing speed'],a:0},
+    {q:'A vocabulary test mainly samples…',o:['Crystallized knowledge (Gc)','Working memory (Gwm)','Visual processing (Gv)'],a:0}]},
+{id:'l2',t:'2 · The WAIS-5 model',h:`
+<p>The Wechsler Adult Intelligence Scale, Fifth Edition (WAIS-5, Pearson, 2024) has a primary battery of 10 subtests covering five cognitive domains: verbal comprehension, visual spatial, fluid reasoning, working memory and processing speed <a href="https://www.pearsonassessments.com/content/dam/school/global/clinical/us/assets/wais-5/wais-5-overview-brochure.pdf" target="_blank" rel="noopener">[Pearson brochure]</a>.</p>
+<ul><li>The Full Scale IQ (FSIQ) comes from 7 subtests in about 45 minutes. All 10 primary index subtests take about 60 minutes <a href="https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Cognition-&-Neuro/Wechsler-Adult-Intelligence-Scale-|-Fifth-Edition/p/P100071002" target="_blank" rel="noopener">[Pearson]</a>.</li>
+<li>There are 20 subtests in total: 15 kept from the WAIS-IV and 5 new, including 7 working-memory subtests <a href="https://pearsonassessments.com/content/dam/school/global/clinical/us/assets/wais-5/wais-5-by-the-numbers.pdf" target="_blank" rel="noopener">[WAIS-5 by the numbers]</a>.</li>
+<li>Qualification level C: the test is administered and interpreted by qualified professionals.</li></ul>
+<h2>How this app mirrors it</h2>
+<table><tr><th>Index</th><th>MyIQ subtests</th><th>Modeled on the idea of…</th></tr>
+<tr><td>Verbal Comprehension</td><td>Similarities, Vocabulary</td><td>verbal concept formation and word knowledge</td></tr>
+<tr><td>Visual Spatial</td><td>Block Assembly, Figure Rotation</td><td>analyzing and mentally transforming designs</td></tr>
+<tr><td>Fluid Reasoning</td><td>Matrix Reasoning, Figure Weights</td><td>inductive rules and quantitative balance logic</td></tr>
+<tr><td>Working Memory</td><td>Digit Span (forward, backward, ascending), Letter–Number Sequencing</td><td>holding and reordering sequences</td></tr>
+<tr><td>Processing Speed</td><td>Symbol Search, Coding</td><td>fast, accurate visual scanning and symbol association</td></tr></table>
+<p class="note">Every item here is original and generated or written for this app. Real Wechsler items are copyrighted, test-secure materials and are not reproduced.</p>`,
+ c:[{q:'How many cognitive domains does the WAIS-5 primary battery cover?',o:['3','5','7'],a:1},
+    {q:'About how long does the 7-subtest WAIS-5 FSIQ take?',o:['15 minutes','45 minutes','3 hours'],a:1}]},
+{id:'l3',t:'3 · The Stanford-Binet (SB5) model',h:`
+<p>The Stanford-Binet Intelligence Scales, Fifth Edition (SB5; Roid, 2003) covers ages 2 to 85+. It assesses five factors: fluid reasoning, knowledge, quantitative reasoning, visual-spatial processing and working memory <a href="https://parinc.com/products/SB5" target="_blank" rel="noopener">[PAR]</a>.</p>
+<ul><li>10 subtests: each factor is measured once in a <b>verbal</b> half and once in a <b>nonverbal</b> half <a href="https://www.ux1.eiu.edu/~glcanivez/Adobe%20pdf/Publications-Papers/Canivez%20(2008)%20SB-SL.pdf" target="_blank" rel="noopener">[Canivez, 2008]</a>.</li>
+<li>Scores: Full Scale IQ, Verbal IQ, Nonverbal IQ, Brief IQ and the five factor indexes <a href="https://txautism.net/evaluations/stanford-binet-intelligence-scales-fifth-edition" target="_blank" rel="noopener">[TX Autism]</a>.</li>
+<li>Administration starts with two <b>routing</b> subtests, Object Series/Matrices (nonverbal) and Vocabulary (verbal), which set where the rest of the test begins <a href="https://catalogimages.wiley.com/images/db/pdf/0471224049.excerpt.pdf" target="_blank" rel="noopener">[Essentials of SB5]</a>.</li></ul>
+<h2>How this app mirrors it</h2>
+<table><tr><th>Factor</th><th>Nonverbal-style task</th><th>Verbal-style task</th></tr>
+<tr><td>Fluid Reasoning</td><td>Matrix Reasoning</td><td>Verbal Analogies</td></tr>
+<tr><td>Knowledge</td><td>Information*</td><td>Vocabulary</td></tr>
+<tr><td>Quantitative Reasoning</td><td>Figure Weights</td><td>Arithmetic</td></tr>
+<tr><td>Visual-Spatial</td><td>Figure Rotation</td><td>Directions (verbal position and direction)</td></tr>
+<tr><td>Working Memory</td><td>Spatial Span</td><td>Digit Span</td></tr></table>
+<p class="small muted">* The SB5's nonverbal Knowledge subtest uses pictures and procedures that don't translate well to a browser. This app substitutes a general-information subtest, so its "nonverbal" Knowledge task is really verbal.</p>
+<p>Unlike the WAIS-5, the SB5 has no processing-speed factor. That's why the SB5-style battery has no timed speed subtests.</p>`,
+ c:[{q:'Which of these is NOT one of the five SB5 factors?',o:['Quantitative Reasoning','Processing Speed','Working Memory'],a:1},
+    {q:'What are the SB5 routing subtests?',o:['Object Series/Matrices and Vocabulary','Digit Span and Coding','Block Design and Similarities'],a:0}]},
+{id:'l4',t:'4 · How IQ scores are calculated',h:`
+<p>An IQ is a <b>norm-referenced</b> score. Your performance is compared with a large, representative sample of people your age.</p>
+<ol><li><b>Raw score:</b> points earned on a subtest.</li>
+<li><b>Scaled score:</b> the publisher's age-band tables convert each raw score to a scale with mean 10 and SD 3.</li>
+<li><b>Composite / IQ:</b> sums of scaled scores convert to standard scores with mean 100 and SD 15.</li></ol>
+<h2>From a standard score to a percentile</h2>
+<p>z = (score − 100) ÷ 15, then look up the normal distribution.</p>
+<table><tr><th>Score</th><th>z</th><th>Percentile (normal curve)</th></tr>
+<tr><td>70</td><td>(70−100)/15 = −2.0</td><td>≈ 2.3</td></tr><tr><td>85</td><td>−1.0</td><td>≈ 15.9</td></tr><tr><td>100</td><td>0.0</td><td>50.0</td></tr><tr><td>115</td><td>+1.0</td><td>≈ 84.1</td></tr><tr><td>130</td><td>+2.0</td><td>≈ 97.7</td></tr><tr><td>145</td><td>+3.0</td><td>≈ 99.9</td></tr></table>
+<h2>Confidence intervals</h2>
+<p>No score is exact. The standard error of measurement is SEM = SD × √(1 − r), where r is reliability. <i>Worked example with an assumed r = 0.97:</i> SEM = 15 × √0.03 = 15 × 0.1732 = 2.60. A 95% interval is ±1.96 × 2.60 = ±5.1 points, so an observed 112 is reported as roughly 107–117.</p>
+<p class="note">Steps 2–3 need the publisher's norm tables, built from thousands of tested people. This app has no such sample, so it stops at raw and percent-correct scores.</p>`,
+ c:[{q:'A standard score of 130 is how many standard deviations above the mean?',o:['1','2','3'],a:1},
+    {q:'A standard score of 85 falls at roughly which percentile?',o:['5th','16th','35th'],a:1}]},
+{id:'l5',t:'5 · Reasoning and spatial strategies',h:`
+<p>These are practice strategies, not secret tricks. They help you show the ability you have, and they don't change the underlying ability.</p>
+<h2>Matrix reasoning</h2><ul><li>Check one attribute at a time: shape, then number, then shading.</li><li>For each attribute, ask: constant, stepping across the row, or one of each per row?</li><li>Predict the missing cell <i>before</i> looking at the options, then eliminate options that break any rule.</li></ul>
+<h2>Figure weights</h2><ul><li>Turn everything into one unit (here, squares).</li><li>Work through the scales in order. Each scale usually defines one new shape in terms of shapes you already know.</li></ul>
+<h2>Rotation and block assembly</h2><ul><li>Anchor on one distinctive feature (an end piece, a corner block) and track where it goes.</li><li>A mirror image can never be produced by turning. If the handedness is wrong, eliminate the option.</li><li>For block assembly, decide the rotation angle first, then rotate the single missing block by that angle.</li></ul>
+<h2>Number series and arithmetic</h2><ul><li>Look at the differences, then at the differences of the differences; try ratios; check odd and even positions separately.</li><li>For word problems, write the equation in your head before calculating.</li></ul>`,
+ c:[{q:'What is the most reliable way to approach a matrix item?',o:['Pick the option that looks most like the row above','Analyze shape, count and shading separately, then eliminate','Choose the most complex option'],a:1},
+    {q:'In Figure Weights, the first step should be to…',o:['Express every shape in one common unit','Count all shapes on the screen','Guess and check every option'],a:0}]},
+{id:'l6',t:'6 · Memory, speed and verbal tasks',h:`
+<h2>Working memory</h2><ul><li><b>Span procedure:</b> two trials at each length. The part stops when both trials at one length are missed, a "discontinue rule" similar in spirit to clinical tests.</li><li><b>Chunking:</b> group digits into 2–3 item chunks (for example 7-4-1 / 9-2) and rehearse silently.</li><li>For backward and ascending order, rehearse the sequence first, then transform it. Don't transform while it's still coming in.</li></ul>
+<h2>Processing speed</h2><ul><li>Symbol Search scores <b>correct − errors</b>, so a blind guess has an expected value of zero.</li><li>Coding: learn 2–3 pairs per glance instead of checking the key for every item.</li><li>Speed tasks measure steady pace. Rushing into errors lowers the score.</li></ul>
+<h2>Verbal tasks</h2><ul><li>Similarities: name the most essential shared category ("both are emotions"), not a shared surface feature.</li><li>Vocabulary and information grow through broad reading. Short-term drilling inflates the score without changing the ability being measured.</li></ul>`,
+ c:[{q:'Grouping 7 4 1 9 2 into "741 · 92" is an example of…',o:['Chunking','Discontinuing','Norming'],a:0},
+    {q:'Why does random guessing not help on Symbol Search here?',o:['Guesses are blocked','The score is correct minus errors','The timer stops'],a:1}]},
+{id:'l7',t:'7 · Limits and honest interpretation',h:`
+<ul><li><b>No norms, no IQ.</b> MyIQ Academy reports percent correct on its own items. Without a representative norm sample, converting that to an IQ would be made-up arithmetic, so the app doesn't.</li>
+<li><b>Practice effects.</b> Retaking the same or similar tasks raises scores through familiarity. That's the point of practice, but it also means practice scores overstate how you'd do on a first, unfamiliar test.</li>
+<li><b>State factors.</b> Fatigue, distraction, screen size, input device and stress all affect timed browser tasks.</li>
+<li><b>Language and culture.</b> Verbal and knowledge items depend on English vocabulary and cultural exposure. Pearson notes, for example, that the WAIS-5 was normed on primary English speakers <a href="https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Cognition-&-Neuro/Wechsler-Adult-Intelligence-Scale-|-Fifth-Edition/p/P100071002" target="_blank" rel="noopener">[Pearson]</a>.</li>
+<li><b>What the Results tab does give you:</b> an <i>ipsative</i> profile, meaning each index compared with your own average. Indexes 15 or more points above or below your mean are flagged as personal strengths or weaknesses.</li>
+<li><b>Getting a real score:</b> a licensed psychologist administers the WAIS-5 or SB5 in person (both are qualification level C instruments).</li></ul>`,
+ c:[{q:'Can MyIQ Academy compute a valid Full Scale IQ?',o:['Yes, from percent correct','No, it has no norm sample','Yes, on the Full form only'],a:1},
+    {q:'Retaking similar items soon afterwards tends to…',o:['Raise scores (practice effect)','Lower scores','Have no effect'],a:0}]}
+];
+let LCUR=null;
+function renderLessons(){
+  if(!LCUR)LCUR=(LESSONS.find(l=>!P.lessons[l.id])||LESSONS[0]).id;
+  const L=LESSONS.find(l=>l.id===LCUR),idx=LESSONS.indexOf(L);
+  $('#v-lessons').innerHTML=`<div class="lwrap"><div class="card lnav">${LESSONS.map(l=>`<button data-l="${l.id}" class="${l.id===LCUR?'on':''}"><span class="ck">${P.lessons[l.id]?'✔':''}</span>${l.t}</button>`).join('')}
+   <div class="row" style="margin-top:8px"><button class="sm danger" id="rLes">↺ Reset this lesson</button></div></div>
+   <div class="card lesson"><h1>${L.t}</h1>${L.h}<h2>Check your understanding</h2>${L.c.map((c,i)=>`<div class="check" data-c="${i}"><b>${c.q}</b><div class="opts" style="display:flex">${c.o.map((o,j)=>`<button class="sm" data-j="${j}">${o}</button>`).join('')}</div><div class="r small"></div></div>`).join('')}
+   <div class="row" style="justify-content:space-between;margin-top:14px"><button ${idx?'':'disabled'} id="lp">← Previous</button><span id="lst" class="${P.lessons[L.id]?'ok':'muted'}">${P.lessons[L.id]?'✔ Lesson complete':'Answer both checks correctly to complete'}</span><button ${idx<LESSONS.length-1?'':'disabled'} class="pri" id="ln">Next →</button></div></div></div>`;
+  $$('.lnav [data-l]').forEach(b=>b.onclick=()=>{LCUR=b.dataset.l;renderLessons();window.scrollTo(0,0)});
+  const got={};
+  $$('.check').forEach(box=>{const i=+box.dataset.c,c=L.c[i];box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===c.a;box.querySelectorAll('button').forEach(x=>x.classList.remove('pri'));b.classList.add('pri');box.querySelector('.r').innerHTML=ok?'<span class="ok">✔ Correct</span>':'<span class="no">✘ Try again</span>';got[i]=ok;
+    if(L.c.every((_,k)=>got[k])&&!P.lessons[L.id]){P.lessons[L.id]=Date.now();save();$('#lst').className='ok';$('#lst').textContent='✔ Lesson complete';$$('.lnav [data-l="'+L.id+'"] .ck')[0].textContent='✔'}})});
+  $('#lp').onclick=()=>{LCUR=LESSONS[idx-1].id;renderLessons();window.scrollTo(0,0)};
+  $('#ln').onclick=()=>{LCUR=LESSONS[idx+1].id;renderLessons();window.scrollTo(0,0)};
+  $('#rLes').onclick=()=>{delete P.lessons[L.id];save();renderLessons()};
+}
+
+/* ---- practice ---- */
+let PSUB='mat';
+const PGROUPS=[['Reasoning',['mat','fw','ser','ana']],['Verbal and knowledge',['sim','voc','inf']],['Quantitative',['ari']],['Visual-spatial',['blk','rot','dir']],['Working memory',['ds','lns','sps']],['Processing speed',['ss','cd']]];
+function renderPractice(){
+  stopRun();const S=SUBS[PSUB];
+  $('#v-practice').innerHTML=`<div class="pwrap"><div class="card plist">${PGROUPS.map(([g,l])=>`<h3>${g}</h3>${l.map(k=>`<button data-s="${k}" class="${k===PSUB?'on':''}">${SUBS[k].name} <span class="pill ${SUBS[k].v?'v':'nv'}">${SUBS[k].v?'V':'NV'}</span></button>`).join('')}`).join('')}</div>
+   <div class="card stage" id="pstage"><h2>${S.name}</h2><p>${S.how}</p>${pracControls(PSUB)}<div class="row" style="margin-top:14px"><button class="pri" id="pGo">Start practice</button></div><p class="small muted" style="margin-top:14px">Practice gives instant feedback and an explanation for every item. ${S.kind==='speed'?'Practice rounds last 45 seconds.':''}</p></div></div>`;
+  $$('.plist [data-s]').forEach(b=>b.onclick=()=>{PSUB=b.dataset.s;renderPractice()});
+  $('#pGo').onclick=startPractice;
+}
+function pracControls(k){const S=SUBS[k];
+  if(S.kind==='mc')return `<div class="row"><label>Difficulty <select id="pDiff"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Hard</option><option value="3">Mixed</option></select></label><label><input type="checkbox" id="pTimed" ${P.tmult?'':'disabled'}> Timed (${P.tmult?limit(k)+'s per item':'off: time limits set to Untimed'})</label></div>`;
+  if(k==='ds')return `<div class="row"><label>Part <select id="pPart"><option value="0">Forward</option><option value="1">Backward</option><option value="2">Ascending order</option></select></label></div>`;
+  return '';}
+function startPractice(){
+  const k=PSUB,S=SUBS[k],el=$('#pstage');if(innerWidth<900)setTimeout(()=>el.scrollIntoView({block:'start'}),0);
+  const done=r=>{el.innerHTML=`<h2>${S.name}: practice ended</h2><p>${r.max?`${r.raw} of ${r.max} correct (${pct(r.raw,r.max)}%).`:'No items answered.'}</p><div class="row"><button class="pri" id="pAg">Practice again</button><button id="pBk">Choose another subtest</button></div>`;$('#pAg').onclick=startPractice;$('#pBk').onclick=renderPractice};
+  if(S.kind==='mc'){const d=+$('#pDiff').value,timed=$('#pTimed').checked;
+    const lv=()=>{const dd=d===3?rnd(0,2):d;return dd/3+Math.random()/3};
+    const next=S.bank?()=>{const L=BANK[S.bank].length,dd=d===3?rnd(0,2):d;return bankItem(S.bank,rnd(Math.floor(dd*L/3),Math.floor((dd+1)*L/3)-1))}:()=>S.gen(Math.min(.999,lv()));
+    runMC(el,k,{mode:'practice',next,timed},done)}
+  else if(S.kind==='span'){const part=k==='ds'?SPANCFG.ds('full')[+$('#pPart').value]:SPANCFG[k]('full')[0];runSpan(el,k,{mode:'practice',part},done)}
+  else runSpeed(el,k,{mode:'practice'},done);
+}
+
+/* ---- assessment ---- */
+let BAT=null;
+function buildItems(k,form){const S=SUBS[k],F=FORM[form];
+  if(S.bank){const L=BANK[S.bank].length,n=Math.min(F.mc,L);return Array.from({length:n},(_,i)=>bankItem(S.bank,Math.round(i*(L-1)/(n-1))))}
+  const n=F.gen;return Array.from({length:n},(_,i)=>S.gen(Math.min(.999,i/(n-1))));}
+function renderTest(){
+  if(BAT)return;const M=MODELS[P.model],subs=batterySubs(P.model);
+  $('#v-test').innerHTML=`<div class="card"><h1>Assessment</h1><p>A full practice battery in a fixed order, timed, with no feedback until the end, as in a real administration.</p>
+   <div class="row" style="margin:10px 0"><label>Model <select id="tMdl">${Object.entries(MODELS).map(([k,m])=>`<option value="${k}" ${P.model===k?'selected':''}>${m.name}</option>`).join('')}</select></label>
+   <label>Form <select id="tFrm">${Object.entries(FORM).map(([k,f])=>`<option value="${k}" ${P.form===k?'selected':''}>${f.label}</option>`).join('')}</select></label>
+   <label>Time limits <select id="tTm">${[1,1.5,2,0].map(v=>`<option value="${v}" ${P.tmult===v?'selected':''}>${TMULT[v]}</option>`).join('')}</select></label></div>
+   ${P.tmult!==1?'<p class="note small">Non-standard time limits. Results are labeled and are not directly comparable with standard-limit attempts. Speed subtests always run their fixed 120 s.</p>':''}
+   <table><tr><th>#</th><th>Subtest</th><th>${P.model==='wais'?'Index':'Factor'}</th><th>Type</th><th>Items / limit</th></tr>${subs.map((k,i)=>{const g=M.groups.find(g=>g.subs.includes(k)),S=SUBS[k];
+     return `<tr><td>${i+1}</td><td>${S.name}</td><td>${g.n}</td><td><span class="pill ${S.v?'v':'nv'}">${S.v?'Verbal':'Nonverbal'}</span></td><td class="small">${S.kind==='mc'?`${S.bank?Math.min(FORM[P.form].mc,BANK[S.bank].length):FORM[P.form].gen} items · ${limit(k)?limit(k)+'s each':'untimed'} · stops after 3 misses in a row`:S.kind==='span'?'2 trials per length · stops after 2 misses at one length':`${SPEED[k].secs}s`}</td></tr>`}).join('')}</table>
+   <p class="small muted" style="margin-top:10px">Estimated time: ${P.form==='full'?'45–60':'25–35'} minutes. Find a quiet place and use a keyboard if you can. Leaving this tab discards the attempt.</p>
+   <div class="row"><button class="pri" id="tGo">Begin assessment</button></div></div>`;
+  $('#tMdl').onchange=e=>{P.model=e.target.value;save();renderTest()};$('#tFrm').onchange=e=>{P.form=e.target.value;save();renderTest()};$('#tTm').onchange=e=>{P.tmult=+e.target.value;save();renderTest()};
+  $('#tGo').onclick=()=>{BAT={model:P.model,form:P.form,tmult:P.tmult,subs:batterySubs(P.model),i:0,res:{},t0:Date.now()};batIntro()};
+}
+function batIntro(){
+  const B=BAT,k=B.subs[B.i],S=SUBS[k];
+  $('#v-test').innerHTML=`<div class="card"><div class="prog">${B.subs.map((_,j)=>`<i class="${j<B.i?'d':j===B.i?'c':''}"></i>`).join('')}</div>
+   <div class="hdr"><h2>Subtest ${B.i+1} of ${B.subs.length}: ${S.name}</h2><button class="sm danger" id="tAb">Abandon</button></div><p>${S.how}</p>
+   ${S.kind==='mc'?'<p class="small muted">Use keys 1–9 or click. Each item is timed. Unanswered items count as wrong.</p>':''}
+   <div class="row"><button class="pri" id="tSt">Start ${S.name} <kbd>Enter</kbd></button></div></div><div class="card stage hide" id="tstage"></div>`;
+  RUN={key:e=>{if(e.key==='Enter'){e.preventDefault();start()}}};
+  $('#tAb').onclick=()=>{if(confirm('Abandon this assessment? Nothing will be saved.')){stopRun();BAT=null;renderTest()}};
+  const start=()=>{RUN=null;$('#v-test .card').classList.add('hide');const el=$('#tstage');el.classList.remove('hide');
+    const fin=r=>{B.res[k]={raw:r.raw,max:r.max,pct:pct(r.raw,r.max),extra:r.longest||(r.score!=null?{right:r.right,wrong:r.wrong,score:r.score}:null),disc:!!r.discontinued};B.i++;if(B.i>=B.subs.length)batDone();else batIntro()};
+    if(S.kind==='mc')runMC(el,k,{mode:'test',items:buildItems(k,B.form)},fin);
+    else if(S.kind==='span')runSpan(el,k,{mode:'test',form:B.form},fin);
+    else runSpeed(el,k,{mode:'test'},fin)};
+  $('#tSt').onclick=start;
+}
+function scoreBattery(model,res){
+  const M=MODELS[model],comps={};
+  M.groups.forEach(g=>{const v=g.subs.map(k=>res[k].pct);comps[g.k]=Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10});
+  const all=Object.values(res).map(r=>r.pct),overall=Math.round(all.reduce((a,b)=>a+b,0)/all.length*10)/10;
+  const avg=(f)=>{const v=Object.entries(res).filter(([k])=>f(SUBS[k])).map(([,r])=>r.pct);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:null};
+  return{comps,overall,verbal:avg(s=>s.v),nonverbal:avg(s=>!s.v)};
+}
+function batDone(){
+  const B=BAT,sc=scoreBattery(B.model,B.res);
+  P.history.push({date:Date.now(),model:B.model,form:B.form,tmult:B.tmult??1,mins:Math.round((Date.now()-B.t0)/60000),subs:B.res,...sc});save();
+  BAT=null;stopRun();RSEL=P.history.length-1;go('results');
+}
+
+/* ---- results ---- */
+let RSEL=null;
+function renderResults(){
+  const H=P.history;
+  if(!H.length){$('#v-results').innerHTML=`<div class="card"><h1>Results</h1><p class="muted">No batteries yet.</p><button class="pri" onclick="go('test')">Start assessment</button></div>`;return}
+  if(RSEL==null||RSEL>=H.length)RSEL=H.length-1;
+  const h=H[RSEL],M=MODELS[h.model],mean=Object.values(h.comps).reduce((a,b)=>a+b,0)/M.groups.length;
+  const bar=(lab,v,flag='')=>`<div class="rbar"><div>${lab}${flag}</div><div class="bar"><i style="width:${v}%"></i></div><div style="text-align:right"><b>${v}%</b></div></div>`;
+  $('#v-results').innerHTML=`<div class="card"><div class="hdr"><h1>Results</h1><div class="row noprint"><select id="rSel" aria-label="Choose attempt">${H.map((x,i)=>`<option value="${i}" ${i===RSEL?'selected':''}>${new Date(x.date).toLocaleString()} · ${MODELS[x.model].short} · ${FORM[x.form].label}${(x.tmult??1)!==1?' · '+TMULT[x.tmult]:''} · ${x.overall}%</option>`).join('')}</select><button class="sm" id="rPr">Print</button><button class="sm" id="rEx">Export JSON</button><button class="sm danger" id="rDel">Delete</button></div></div>
+   <p class="muted">${M.name} · ${FORM[h.form].label} · ${TMULT[h.tmult??1]} · ${h.mins} min</p>
+   <div class="grid3"><div><div class="muted small">Overall (mean of subtest %)</div><div class="stat">${h.overall}%</div></div>
+    <div><div class="muted small">Verbal subtests</div><div class="stat">${h.verbal??'—'}%</div></div><div><div class="muted small">Nonverbal subtests</div><div class="stat">${h.nonverbal??'—'}%</div></div></div>
+   <p class="note" style="margin-top:12px">Percent correct on MyIQ's own items. <b>This is not an IQ or a percentile.</b> There is no norm sample to compare against (Lessons → 7).</p></div>
+  <div class="grid2"><div class="card"><h2>${h.model==='wais'?'Index':'Factor'} profile</h2>
+   ${M.groups.map(g=>{const v=h.comps[g.k],d=v-mean;return bar(`<b>${g.k}</b> ${g.n}`,v,Math.abs(d)>=15?`<span class="flag ${d>0?'s':'w'}">${d>0?'strength':'weakness'} ${d>0?'+':''}${d.toFixed(1)}</span>`:'')}).join('')}
+   <p class="small muted">Personal mean of the ${M.groups.length} composites = (${M.groups.map(g=>h.comps[g.k]).join(' + ')}) ÷ ${M.groups.length} = <b>${mean.toFixed(1)}%</b>. Composites ±15 points from that mean are flagged. This compares you with yourself, not with other people.</p></div>
+   <div class="card"><h2>Subtests</h2><table><tr><th>Subtest</th><th>Raw</th><th>%</th><th>Notes</th></tr>${M.groups.flatMap(g=>g.subs).map(k=>{const r=h.subs[k],x=r.extra;
+     return `<tr><td>${SUBS[k].name}</td><td>${r.raw} / ${r.max}</td><td>${r.pct}</td><td class="small muted">${r.disc?'stopped early (3 misses)':''}${x&&x.score!=null?`${x.right} correct, ${x.wrong} errors${k==='ss'?`, net ${x.score}`:''}; ceiling ${r.max}`:''}${x&&x.score==null?Object.entries(x).map(([m,l])=>`longest ${({fwd:'forward',bwd:'backward',seq:'ascending',lns:'L–N',sps:'spatial'})[m]}: ${l}`).join(', '):''}</td></tr>`}).join('')}</table></div></div>
+  ${H.length>1?`<div class="card"><h2>History</h2>${H.map((x,i)=>bar(`${new Date(x.date).toLocaleDateString()} · ${MODELS[x.model].short}${x.form==='short'?' (short)':''}`,x.overall)).join('')}<p class="small muted">Gains across attempts include practice effects (Lessons → 7).</p></div>`:''}`;
+  $('#rSel').onchange=e=>{RSEL=+e.target.value;renderResults()};
+  $('#rPr').onclick=()=>window.print();
+  $('#rEx').onclick=()=>{const b=new Blob([JSON.stringify({app:'MyIQ Academy',version:VERSION,result:h},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`MyIQ_Academy_result_${new Date(h.date).toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+  $('#rDel').onclick=()=>{if(confirm('Delete this attempt?')){P.history.splice(RSEL,1);save();RSEL=null;renderResults()}};
+}
+
+/* ---- certificate ---- */
+function openCert(){
+  if(!certReady())return;if(!P.student){askName(openCert);return}
+  const W=1600,Hh=1100,c=document.createElement('canvas');c.width=W;c.height=Hh;const x=c.getContext('2d');
+  x.fillStyle='#fbfaf6';x.fillRect(0,0,W,Hh);x.strokeStyle='#0f2a5e';x.lineWidth=14;x.strokeRect(40,40,W-80,Hh-80);x.strokeStyle='#c9a646';x.lineWidth=3;x.strokeRect(70,70,W-140,Hh-140);
+  x.fillStyle='#1f5fd6';x.beginPath();x.roundRect?x.roundRect(W/2-55,120,110,110,24):x.rect(W/2-55,120,110,110);x.fill();x.fillStyle='#fff';x.font='bold 64px Georgia,serif';x.textAlign='center';x.fillText('IQ',W/2,198);
+  x.fillStyle='#0f2a5e';x.font='600 30px Georgia,serif';x.fillText('MYIQ ACADEMY',W/2,285);
+  x.font='bold 90px Georgia,serif';x.fillText('Certificate of Completion',W/2,400);
+  x.fillStyle='#5b6a83';x.font='italic 34px Georgia,serif';x.fillText('This certifies that',W/2,480);
+  x.fillStyle='#14213d';x.font='bold 76px Georgia,serif';x.fillText(P.student,W/2,580);
+  x.strokeStyle='#c9a646';x.lineWidth=2;x.beginPath();x.moveTo(W/2-380,605);x.lineTo(W/2+380,605);x.stroke();
+  const full=P.history.filter(h=>h.form==='full');const mods=[...new Set(full.map(h=>MODELS[h.model].short))].join(' and ');
+  x.fillStyle='#14213d';x.font='32px Georgia,serif';x.fillText('completed all seven lessons on how intelligence tests are built and scored',W/2,670);
+  x.fillText(`and a full ${mods} practice battery.`,W/2,715);
+  const d=new Date(Math.max(...full.map(h=>h.date),...Object.values(P.lessons)));
+  x.font='28px Georgia,serif';x.fillText(d.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),W/2-380,880);x.fillText('Gustavo Salazar',W/2+380,880);
+  x.beginPath();x.moveTo(W/2-560,840);x.lineTo(W/2-200,840);x.moveTo(W/2+200,840);x.lineTo(W/2+560,840);x.strokeStyle='#14213d';x.lineWidth=1.5;x.stroke();
+  x.fillStyle='#5b6a83';x.font='22px Georgia,serif';x.fillText('Date',W/2-380,915);x.fillText('MyIQ Academy',W/2+380,915);
+  x.font='italic 20px Georgia,serif';x.fillText('Certifies course completion only. Not a psychological evaluation or an IQ score.',W/2,990);
+  const url=c.toDataURL('image/png');
+  modal(`<h2>Certificate</h2><img src="${url}" alt="Certificate of completion for ${esc(P.student)}" style="width:100%;border:1px solid var(--line);border-radius:8px"><div class="row" style="margin-top:12px"><a class="pri" href="${url}" download="MyIQ_Academy_Certificate_${esc(P.student.replace(/[^A-Za-z0-9]+/g,'_'))}.png"><button class="pri">Download PNG</button></a><button id="cX">Close</button></div>`);
+  $('#cX').onclick=closeModal;
+}
+
+/* ---- modal, help, about ---- */
+function modal(h){$('#modalBody').innerHTML=h;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
+$('#helpBtn').onclick=()=>modal(`<h2>Help</h2>
+<h3>How to use</h3><ol><li><b>Lessons:</b> read each lesson and answer both checks to complete it.</li><li><b>Practice:</b> pick any subtest, choose a difficulty, and get instant feedback with explanations.</li><li><b>Assessment:</b> choose the WAIS-5-style or SB5-style battery and a Full or Short form. It's timed, in a fixed order, with no feedback until the end.</li><li><b>Results:</b> percent correct per subtest and composite, plus a personal strengths/weaknesses profile. Print or export to JSON.</li></ol>
+<h3>Keyboard</h3><ul><li><kbd>1</kbd>–<kbd>9</kbd> choose an option · <kbd>Enter</kbd> next / start / submit</li><li>Symbol Search: <kbd>Y</kbd>/<kbd>→</kbd> yes, <kbd>N</kbd>/<kbd>←</kbd> no · Coding: <kbd>1</kbd>–<kbd>9</kbd></li><li><kbd>Esc</kbd> closes dialogs</li></ul>
+<h3>Scoring rules</h3><ul><li>Multiple-choice subtests: 1 point each. Assessment items get harder as you go. A subtest stops after 3 misses in a row; the rest score 0. Time-outs count as wrong. Standard limits are 30–60 s per item depending on the subtest; Dashboard or Assessment → <b>Time limits</b> gives 1.5×, 2× or Untimed. A countdown shows the seconds left.</li><li>Span subtests: 2 trials per length, 1 point per correct trial. A part stops when both trials at one length are missed. Max = all possible trials.</li><li>Symbol Search: correct − errors. Coding: correct. Both are capped at a stated practice ceiling (60 and 90 in 120s) to convert to a percentage.</li><li>Composite = mean of its two subtest percentages. Overall = mean of all subtest percentages.</li></ul>
+<h3>Resets</h3><ul><li>Lessons → <b>Reset this lesson</b>. Dashboard → reset lessons, practice record, battery history, or everything. Results → <b>Delete</b> removes one attempt.</li></ul>
+<h3>Data and privacy</h3><p>Everything is stored in this browser's localStorage under <code>${KEY}</code>. The app makes no network requests, has no analytics, and loads no external fonts or scripts. Source links in the lessons open only when you click them.</p>
+<div class="row"><button class="pri" id="hX">Close</button></div>`)||($('#hX').onclick=closeModal);
+$('#aboutBtn').onclick=()=>{modal(`<h2>About MyIQ Academy</h2><p><b>Version ${VERSION}</b> · By Gustavo Salazar</p>
+<p>A self-contained learning app that teaches how clinical intelligence batteries are structured and lets you practice every kind of task they use. It offers two battery models: one shaped like the WAIS-5's five primary indexes, and one shaped like the SB5's five factors with verbal and nonverbal halves.</p>
+<h3>Important</h3><ul><li>Not a psychological test and not a diagnostic tool. It has no norm sample and produces no IQ score.</li><li>All items are original to this app (written or generated by procedure). No publisher test content is reproduced.</li><li>WAIS and Wechsler are trademarks of Pearson. Stanford-Binet / SB5 is published by PRO-ED and distributed by PAR, among others. This app is not affiliated with or endorsed by either.</li></ul>
+<h3>Sources</h3><ul class="small">
+<li><a href="https://www.pearsonassessments.com/content/dam/school/global/clinical/us/assets/wais-5/wais-5-overview-brochure.pdf" target="_blank" rel="noopener">Pearson: WAIS-5 overview brochure</a></li>
+<li><a href="https://pearsonassessments.com/content/dam/school/global/clinical/us/assets/wais-5/wais-5-by-the-numbers.pdf" target="_blank" rel="noopener">Pearson: WAIS-5 by the numbers</a></li>
+<li><a href="https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Cognition-&-Neuro/Wechsler-Adult-Intelligence-Scale-|-Fifth-Edition/p/P100071002" target="_blank" rel="noopener">Pearson: WAIS-5 product page</a></li>
+<li><a href="https://parinc.com/products/SB5" target="_blank" rel="noopener">PAR: SB5 product page</a></li>
+<li><a href="https://www.ux1.eiu.edu/~glcanivez/Adobe%20pdf/Publications-Papers/Canivez%20(2008)%20SB-SL.pdf" target="_blank" rel="noopener">Canivez (2008): SB5 higher-order factor structure</a></li>
+<li><a href="https://txautism.net/evaluations/stanford-binet-intelligence-scales-fifth-edition" target="_blank" rel="noopener">Texas Statewide Leadership for Autism: SB5 overview</a></li></ul>
+<h3>Version history</h3><ul><li><b>1.1</b>: Fixed a timer bug where the previous item's countdown could cut the next item short. Added a Time limits setting (Standard, 1.5×, 2×, Untimed) and a seconds-left countdown. Results record which limits were used.</li><li><b>1.0</b>: First release. 7 lessons with checks, 16 practice subtests, WAIS-5-style and SB5-style batteries (Full and Short forms), ipsative results profile, history, JSON export, certificate.</li></ul>
+<div class="row"><button class="pri" id="aX">Close</button></div>`);$('#aX').onclick=closeModal};
+{const h=$('#helpBtn').onclick;$('#helpBtn').onclick=()=>{h();$('#hX').onclick=closeModal}}
+window.addEventListener('beforeunload',e=>{if(BAT){e.preventDefault();e.returnValue=''}});
+
+go('dash');
+</script>
+</body>
+</html>
